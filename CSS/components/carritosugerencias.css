@@ -1,0 +1,174 @@
+.carritosugerencias-container {
+    margin-top: 48px;
+    margin-bottom: 64px;
+}
+
+.carritosugerencias-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--neutro-900, #16151a);
+}
+
+/* Forzar una retícula horizontal de 4 columnas limpia */
+.carritosugerencias-container .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+}
+
+.carritosugerencias-container .row > div {
+    flex: 0 0 25%;
+    max-width: 25%;
+    padding-right: 12px;
+    padding-left: 12px;
+    margin-bottom: 24px;
+}
+
+
+.product-card {
+    background: var(--neutro-0, #ffffff);
+    border: 1px solid var(--neutro-200, #e4e2e8);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.product-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #f8f9fa;
+}
+
+.product-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Botón de favorito flotante */
+.product-card-fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--neutro-0, #ffffff);
+    border: 1px solid var(--neutro-200, #e4e2e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutro-900, #16151a);
+    cursor: pointer;
+    transition: background 0.2s;
+    z-index: 3;
+}
+
+.product-card-fav:hover {
+    background: #f1f1f1;
+}
+
+/* Insignia "Nuevo" */
+.product-card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #cbf3f0;
+    color: #0b4f6c;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    z-index: 2;
+}
+
+/* Cuerpo de la tarjeta */
+.product-card .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.product-card-category {
+    font-size: 13px;
+    color: #55545c;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.product-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--neutro-900, #16151a);
+    margin-bottom: 8px;
+}
+
+.product-card-rating {
+    font-size: 13px;
+    color: #55545c;
+    margin-bottom: 16px;
+}
+
+.product-card-score {
+    margin-left: 4px;
+    color: #55545c;
+}
+
+/* Pie de tarjeta con precio y botón de carrito */
+.product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.product-card-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--neutro-900, #16151a);
+}
+
+.product-card-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--morado-600);
+    border: none;
+    color: var(--neutro-0, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.product-card-btn:hover {
+    opacity: 0.9;
+}
+
+
+@media (max-width: 992px) {
+    .carritosugerencias-container .row > div {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .carritosugerencias-container .row > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

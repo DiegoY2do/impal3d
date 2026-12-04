@@ -111,6 +111,8 @@ function playEntrance(hero) {
     const printAt = 0.8;
     const done = printAt + PRINT_DURATION;
     const progress = { n: 0 };
+    const stage = hero.querySelector('.hero__stage');
+    const visible = stage.getBoundingClientRect().top < window.innerHeight * 0.85;
 
     if (window.SplitText) {
         SplitText.create(title, {
@@ -152,9 +154,6 @@ function playEntrance(hero) {
         .from(q('.hero__dim-line'), { scaleY: 0, transformOrigin: 'bottom center', duration: 0.8, clearProps: 'transform' }, done + 0.1)
         .from(q('.hero__dim-label'), { opacity: 0, duration: 0.5, clearProps: 'opacity' }, done + 0.5)
         .from(q('.hero__plate'), { opacity: 0, duration: 0.7, clearProps: 'opacity' }, done + 0.3);
-
-    const stage = hero.querySelector('.hero__stage');
-    const visible = stage.getBoundingClientRect().top < window.innerHeight * 0.85;
 
     if (visible || !window.ScrollTrigger) {
         tl.play();

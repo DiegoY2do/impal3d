@@ -1,0 +1,1594 @@
+openapi: 3.0.3
+
+info:
+  title: API de IMPAL3D
+  version: 1.0.0
+  description: |
+    Contrato entre el sitio (HTML, CSS y JavaScript sin framework) y el backend de Spring.
+
+    Cada operación tiene el nombre de la función del frontend que la llama (`x-funcion`, en `JS/api/`).
+    La explicación en prosa vive en `docs/api.md` y la guía de conexión en `docs/conectar-con-el-back.md`.
+
+    ## Convenciones
+
+    - JSON en petición y respuesta (`Content-Type: application/json`). La única excepción es `POST /imagenes` (multipart).
+    - Importes en pesos mexicanos como número (`1499.00`). El frontend pone el formato (`$1,499`).
+    - Fechas en ISO 8601 con zona (`2026-11-29T10:00:00-06:00`). Las reseñas usan solo `YYYY-MM-DD`.
+    - Ids numéricos. Los números de pedido son texto (`IMP-004512`).
+    - Nombres de campo del catálogo, reseñas y novedades en inglés. Nombres de campo de cuenta, checkout y autenticación en español, tal como los usan las pantallas.
+    - El frontend nunca envía precios, descuentos ni totales: el servidor los calcula siempre.
+
+    ## Autenticación
+
+    El frontend soporta dos formas y se elige con `CONFIG.autenticacion` en `JS/api/cliente.js`:
+
+    - `cookie`: sesión con cookie `HttpOnly`. Si el servidor usa CSRF, el frontend lee la cookie `XSRF-TOKEN` y la devuelve en la cabecera `X-XSRF-TOKEN` en `POST`, `PUT` y `DELETE`. Requiere que el sitio y la API compartan origen (proxy inverso) o dominio.
+    - `token`: `POST /auth/iniciar-sesion` devuelve `token` y el frontend lo manda en `Authorization: Bearer <token>`. Sirve cuando la API vive en otro dominio. No necesita CSRF.
+
+    Sin sesión, los endpoints protegidos responden `401`. Con sesión pero sin permiso (cliente llamando a un endpoint de administrador), `403`.
+
+    ### CSRF en modo cookie
+
+    - La cookie `XSRF-TOKEN` va con `Path=/`, sin `HttpOnly` (el frontend tiene que leerla) y con `SameSite=Lax`. El servidor la entrega en la primera respuesta que dé a cualquier petición, incluso en un `401`.
+    - Si al hacer un `POST`, `PUT` o `DELETE` el navegador todavía no la tiene (pasa en `login.html`, que no consulta nada al abrirse), el frontend hace antes un `GET /auth/sesion` para recibirla. Esa consulta responde `401` cuando no hay sesión y no es un error.
+    - Si la cookie falta o no coincide con `X-XSRF-TOKEN`, el servidor responde `403` con `{ "mensaje": "..." }`.
+
+    ### CORS en modo token
+
+    - Con el sitio y la API en orígenes distintos, el servidor permite el origen exacto del sitio (no `*`), los métodos `GET, POST, PUT, DELETE, OPTIONS` y las cabeceras `Content-Type`, `Authorization` e `Idempotency-Key`.
+    - No hay cookies, así que no hace falta `Access-Control-Allow-Credentials`.
+    - Las respuestas de error también deben llevar las cabeceras CORS: si no, el navegador oculta el `401` o el `400` y el sitio muestra "No pudimos conectar con el servidor".
+
+    ## Errores
+
+    - `400` con `{ "errores": { "campo": "Mensaje" } }`. Las claves son los nombres de campo de la petición (`cliente.email`, `direccion.calle`, `name`, `price`…).
+    - `401`, `403`, `404`, `409`, `413`, `415`, `429` y cualquier otro: `{ "mensaje": "Texto para mostrar" }`.
+    - Un `5xx` o una respuesta que no sea JSON se muestra como error genérico.
+
+servers:
+  - url: /api
+    description: Mismo dominio que el sitio (proxy inverso hacia Spring). Recomendado.
+  - url: http://localhost:8080/api
+    description: Spring en desarrollo.
+
+tags:
+  - name: Catálogo
+  - name: Contenido
+  - name: Checkout
+  - name: Cuenta
+  - name: Autenticación
+  - name: Formularios
+  - name: Administración
+
+security: []
+
+paths:
+  /productos:
+    get:
+      tags: [Catálogo]
+      summary: Lista el catálogo completo
+      description: |
+        El catálogo filtra, ordena y pagina en el navegador, así que hoy conviene devolver todo.
+        El frontend acepta también `{ "productos": [...] }`.
+        Cuando `offerEndsAt` ya pasó, el servidor debe dejar de enviar `discount`, quitar `ofertas` de `collections` y no aplicar el descuento en cotizaciones ni pedidos.
+      operationId: listarProductos
+      x-funcion: cargarProductos() · JS/api/productos.js
+      responses:
+        '200':
+          description: Catálogo.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+    post:
+      tags: [Administración]
+      summary: Crea un producto
+      description: |
+        Solo administradores. `rating` y `reviewCount` no se envían: los calcula el servidor (0 al crear).
+        Si `collections` incluye `ofertas`, `discount` es obligatorio.
+      operationId: crearProducto
+      x-funcion: crearProducto() · JS/api/admin-productos.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoEntrada'
+      responses:
+        '201':
+          description: Producto creado, con `id` asignado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+
+  /productos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductoId'
+    get:
+      tags: [Catálogo]
+      summary: Obtiene un producto
+      operationId: obtenerProducto
+      x-funcion: obtenerProducto(id) · JS/api/productos.js
+      responses:
+        '200':
+          description: Producto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    put:
+      tags: [Administración]
+      summary: Reemplaza un producto
+      description: Solo administradores. Los campos opcionales que no vengan se borran (la petición es el producto completo).
+      operationId: actualizarProducto
+      x-funcion: actualizarProducto(id, producto) · JS/api/admin-productos.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoEntrada'
+      responses:
+        '200':
+          description: Producto guardado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    delete:
+      tags: [Administración]
+      summary: Elimina un producto
+      description: Solo administradores.
+      operationId: eliminarProducto
+      x-funcion: eliminarProducto(id) · JS/api/admin-productos.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Eliminado.
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+
+  /productos/{id}/resenas:
+    parameters:
+      - $ref: '#/components/parameters/ProductoId'
+    get:
+      tags: [Catálogo]
+      summary: Reseñas de un producto para la ficha
+      description: |
+        `average` y `total` salen de todas las reseñas aprobadas, no solo de las devueltas, y deben coincidir con `rating` y `reviewCount` del producto.
+        Un producto sin reseñas responde `200` con `total: 0`, `average: 0` y `reviews: []` (no `404`).
+      operationId: listarResenasProducto
+      x-funcion: cargarResenasProducto(id, limite) · JS/api/resenas.js
+      parameters:
+        - name: limit
+          in: query
+          description: Máximo de elementos en `reviews`. La ficha pide 3.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 3
+      responses:
+        '200':
+          description: Resumen y reseñas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResenasProducto'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+
+  /resenas:
+    get:
+      tags: [Contenido]
+      summary: Reseñas destacadas de la portada
+      description: El frontend vuelve a filtrar por `featured`, así que basta con devolver las destacadas.
+      operationId: listarResenasDestacadas
+      x-funcion: cargarResenas() · JS/api/resenas.js
+      parameters:
+        - name: destacadas
+          in: query
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Reseñas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResenaDestacada'
+
+  /novedades:
+    get:
+      tags: [Contenido]
+      summary: Artículos de la sección Novedades
+      operationId: listarNovedades
+      x-funcion: cargarNovedades() · JS/api/novedades.js
+      responses:
+        '200':
+          description: Artículos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Novedad'
+
+  /tienda:
+    get:
+      tags: [Contenido]
+      summary: Configuración de la tienda
+      description: Aviso superior, colecciones del menú y reglas de envío que el carrito muestra antes del checkout.
+      operationId: obtenerTienda
+      x-funcion: cargarTienda() · JS/api/tienda.js
+      responses:
+        '200':
+          description: Configuración.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tienda'
+
+  /imagenes:
+    post:
+      tags: [Administración]
+      summary: Sube una imagen de producto
+      description: |
+        Solo administradores. El panel convierte la imagen a WebP antes de subirla; el servidor debe verificar que sea WebP real (no confiar en la extensión), limitar el tamaño (10 MB) y generar su propio nombre de archivo.
+        `ruta` es lo que se guarda tal cual en `images` del producto: una ruta relativa al sitio (`./assets/img/productos/x.webp`) o una URL absoluta.
+      operationId: subirImagen
+      x-funcion: subirImagen(blob, nombre) · JS/api/admin-productos.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [archivo]
+              properties:
+                archivo:
+                  type: string
+                  format: binary
+                  description: Imagen WebP.
+      responses:
+        '201':
+          description: Imagen guardada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ruta]
+                properties:
+                  ruta:
+                    type: string
+                    example: ./assets/img/productos/coraline.webp
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '413':
+          description: El archivo es demasiado grande.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMensaje'
+        '415':
+          description: El archivo no es un WebP válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMensaje'
+
+  /checkout/cotizacion:
+    post:
+      tags: [Checkout]
+      summary: Calcula el pedido
+      description: |
+        Se llama al cargar el checkout, al cambiar el envío, al aplicar o quitar un código y al entrar a los pasos 2 y 3.
+        El carrito también la usa para validar un código de descuento (`codigo` + `items`).
+
+        - Un código inválido no es un error: responde `200` con `codigo: null`, `codigoError` con el texto y los totales sin descuento.
+        - Los productos que ya no existen o no tienen stock no se incluyen en `lineas`.
+        - `envio` es la opción elegida; si el id recibido no existe, devuelve la primera.
+        - `faltanteEnvioGratis` es `0` cuando ya aplica envío gratis o cuando la tienda no tiene envío gratis.
+        - Los cupones son por porcentaje (`porcentaje` entre 1 y 100).
+      operationId: cotizar
+      x-funcion: cotizar() y validarCodigo() · JS/api/checkout.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CotizacionEntrada'
+      responses:
+        '200':
+          description: Cotización.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cotizacion'
+        '400':
+          $ref: '#/components/responses/Validacion'
+
+  /pedidos:
+    post:
+      tags: [Checkout]
+      summary: Crea un pedido
+      description: |
+        Requiere sesión. El cliente sale de la sesión, no del cuerpo. Validar todo de nuevo (Bean Validation) y recalcular precios con la base de datos.
+
+        `Idempotency-Key` es obligatoria: si llega repetida, devuelve el mismo pedido y no crea otro.
+
+        - Tarjeta con pasarela externa: `pago.redirectUrl` con la URL de pago. El frontend redirige sin vaciar el carrito. La pasarela regresa a `/checkout.html?pedido=IMP-004512&estado=ok` o `...&estado=cancelado`.
+        - SPEI y OXXO: `redirectUrl` en `null` y los datos de pago en `referencia`, `clabe` y `vence`.
+        - El estado real del pedido lo confirma el webhook de la pasarela, no el regreso del navegador.
+        - `409` si cambió un precio o la disponibilidad: el frontend vuelve a cotizar y muestra el `mensaje`.
+      operationId: crearPedido
+      x-funcion: crearPedido() · JS/api/checkout.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PedidoEntrada'
+      responses:
+        '201':
+          description: Pedido creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PedidoCreado'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '409':
+          description: Cambió un precio o la disponibilidad.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMensaje'
+
+  /cuenta/usuario:
+    get:
+      tags: [Cuenta]
+      summary: Datos del usuario
+      operationId: obtenerUsuario
+      x-funcion: obtenerUsuario() · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Usuario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+    put:
+      tags: [Cuenta]
+      summary: Guarda los datos del usuario
+      description: '`telefono` puede ir vacío. Devuelve el usuario guardado.'
+      operationId: guardarUsuario
+      x-funcion: guardarUsuario() · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Usuario'
+      responses:
+        '200':
+          description: Usuario guardado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+
+  /cuenta/pedidos:
+    get:
+      tags: [Cuenta]
+      summary: Pedidos del usuario, del más reciente al más antiguo
+      operationId: listarPedidos
+      x-funcion: listarPedidos() · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Resumen de pedidos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PedidoResumen'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+
+  /cuenta/pedidos/{numero}:
+    get:
+      tags: [Cuenta]
+      summary: Detalle de un pedido
+      description: '`404` si el pedido no existe o no es del usuario.'
+      operationId: obtenerPedido
+      x-funcion: obtenerPedido(numero) · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - name: numero
+          in: path
+          required: true
+          schema:
+            type: string
+            example: IMP-004512
+      responses:
+        '200':
+          description: Pedido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PedidoDetalle'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+
+  /cuenta/direcciones:
+    get:
+      tags: [Cuenta]
+      summary: Direcciones guardadas
+      operationId: listarDirecciones
+      x-funcion: listarDirecciones() · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Direcciones.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Direccion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+    post:
+      tags: [Cuenta]
+      summary: Crea una dirección
+      description: |
+        Si `principal` es `true`, las demás pasan a `false`. Con una sola dirección, esa es la principal.
+      operationId: crearDireccion
+      x-funcion: guardarDireccion(direccion) · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DireccionEntrada'
+      responses:
+        '201':
+          description: Dirección creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Direccion'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+
+  /cuenta/direcciones/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    put:
+      tags: [Cuenta]
+      summary: Edita una dirección
+      operationId: actualizarDireccion
+      x-funcion: guardarDireccion(direccion, id) · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DireccionEntrada'
+      responses:
+        '200':
+          description: Dirección guardada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Direccion'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    delete:
+      tags: [Cuenta]
+      summary: Elimina una dirección
+      description: Si se elimina la principal, otra queda como principal.
+      operationId: eliminarDireccion
+      x-funcion: eliminarDireccion(id) · JS/api/cuenta.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Eliminada.
+        '401':
+          $ref: '#/components/responses/SinSesion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+
+  /auth/registro:
+    post:
+      tags: [Autenticación]
+      summary: Crea una cuenta
+      description: |
+        No inicia sesión: el frontend pasa a la vista de inicio de sesión con el correo ya escrito.
+        El frontend manda el correo en minúsculas y sin espacios, y el teléfono con 10 dígitos.
+        La contraseña se valida de nuevo (mínimo 8 caracteres, una mayúscula y un número) y se guarda solo el hash (BCrypt o Argon2).
+        `nombre` es el nombre completo en un solo campo; la cuenta lo separa en `nombre` y `apellido`.
+      operationId: registrar
+      x-funcion: registrar() · JS/api/auth.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroEntrada'
+      responses:
+        '201':
+          description: Cuenta creada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [nombre, correo]
+                properties:
+                  nombre:
+                    type: string
+                  correo:
+                    type: string
+                    format: email
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '409':
+          description: El correo ya está registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMensaje'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+  /auth/iniciar-sesion:
+    post:
+      tags: [Autenticación]
+      summary: Inicia sesión
+      description: |
+        Con `autenticacion: cookie`, responde además con la cookie de sesión (`HttpOnly`, `Secure`, `SameSite`). Con `recordarme: true` la cookie dura varios días; con `false`, hasta cerrar el navegador.
+        Con `autenticacion: token`, la respuesta incluye `token` y `recordarme` decide cuánto dura.
+        `401` con el mismo mensaje para correo desconocido y contraseña incorrecta.
+      operationId: iniciarSesion
+      x-funcion: iniciarSesion() · JS/api/auth.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginEntrada'
+      responses:
+        '200':
+          description: Sesión iniciada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sesion'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          description: Correo o contraseña inválidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMensaje'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+  /auth/recuperar:
+    post:
+      tags: [Autenticación]
+      summary: Pide el enlace para crear una contraseña nueva
+      description: |
+        `202` siempre, exista o no el correo. Si existe, el servidor envía un correo con el enlace `restablecer.html?token=<token>` (token de un solo uso y poca vigencia).
+      operationId: recuperarContrasena
+      x-funcion: recuperarContrasena() · JS/api/auth.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [correo]
+              properties:
+                correo:
+                  type: string
+                  format: email
+      responses:
+        '202':
+          description: Solicitud recibida.
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+  /auth/restablecer:
+    post:
+      tags: [Autenticación]
+      summary: Guarda la contraseña nueva
+      description: |
+        El token se consume al usarse. Si no existe, venció o ya se usó: `400` con `errores.token` (el frontend muestra "Este enlace ya no es válido").
+        Si la contraseña no cumple las reglas: `400` con `errores.contrasena`.
+        Conviene cerrar las demás sesiones del usuario.
+      operationId: restablecerContrasena
+      x-funcion: restablecerContrasena() · JS/api/auth.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, contrasena]
+              properties:
+                token:
+                  type: string
+                contrasena:
+                  type: string
+                  format: password
+      responses:
+        '204':
+          description: Contraseña actualizada.
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+  /auth/cerrar-sesion:
+    post:
+      tags: [Autenticación]
+      summary: Cierra la sesión
+      description: El frontend va al inicio aunque esta llamada falle.
+      operationId: cerrarSesion
+      x-funcion: cerrarSesion() · JS/api/auth.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Sesión cerrada.
+        '401':
+          $ref: '#/components/responses/SinSesion'
+
+  /auth/sesion:
+    get:
+      tags: [Autenticación]
+      summary: Sesión actual
+      description: |
+        La usan el ícono de usuario del encabezado, el checkout y el panel de administración.
+        El frontend solo trata el `401` como "sin sesión"; cualquier otro error muestra "No pudimos comprobar tu sesión" y no deja pasar.
+        Una API REST sin sesión debe responder `401`, no `403` ni una redirección al login.
+      operationId: obtenerSesion
+      x-funcion: obtenerSesion() · JS/api/auth.js
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Hay sesión.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sesion'
+        '401':
+          $ref: '#/components/responses/SinSesion'
+
+  /subscribe:
+    post:
+      tags: [Formularios]
+      summary: Suscripción al newsletter
+      description: |
+        Hoy lo atiende `backend/server.js` (Node). Para pasarlo a Spring basta con implementar esta ruta y poner `CONFIG.servicios.newsletter = 'api'`.
+        Envía el correo de bienvenida.
+      operationId: suscribir
+      x-funcion: suscribir(email) · JS/api/newsletter.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Suscrito.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+  /contacto:
+    post:
+      tags: [Formularios]
+      summary: Mensaje del formulario de contacto
+      description: |
+        Hoy el formulario lo recibe Formspree. Para pasarlo a Spring basta con implementar esta ruta y poner `CONFIG.servicios.contacto = 'api'`.
+        Conviene un límite de envíos por IP.
+      operationId: enviarContacto
+      x-funcion: enviarContacto(formulario) · JS/api/contacto.js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactoEntrada'
+      responses:
+        '204':
+          description: Mensaje recibido.
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+      description: Cookie de sesión. El nombre real lo decide Spring.
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    ProductoId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        example: 12
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: UUID generado por el checkout. Se conserva mientras el usuario reintenta el mismo pedido.
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Validacion:
+      description: Datos inválidos. Cada clave de `errores` es el nombre del campo.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorValidacion'
+    SinSesion:
+      description: Sin sesión.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorMensaje'
+    SinPermiso:
+      description: Hay sesión pero el rol no alcanza (se requiere `admin`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorMensaje'
+    NoEncontrado:
+      description: No existe (o no es del usuario).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorMensaje'
+    DemasiadosIntentos:
+      description: Límite de intentos superado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorMensaje'
+
+  schemas:
+    ErrorMensaje:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: No tienes permiso para hacer esto.
+
+    ErrorValidacion:
+      type: object
+      properties:
+        mensaje:
+          type: string
+        errores:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            name: El nombre es obligatorio.
+            price: El precio debe ser mayor a 0.
+
+    Producto:
+      type: object
+      required: [id, name, collections, category, theme, price, rating, reviewCount, description, images]
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Coraline
+        collections:
+          type: array
+          description: 'Valores que usa el sitio: `destacados`, `ofertas`, `vendidos`. Se pueden agregar etiquetas propias.'
+          items:
+            type: string
+        category:
+          type: string
+          description: Tipo de pieza. Alimenta los filtros del catálogo.
+          example: Figuras articuladas
+        theme:
+          type: string
+          description: Temática. Alimenta los filtros del catálogo.
+          example: Terror
+        price:
+          type: number
+          description: Precio de lista en pesos.
+          example: 50
+        discount:
+          type: integer
+          minimum: 1
+          maximum: 99
+          description: 'Porcentaje. Si está, el precio vigente es `price × (1 − discount/100)` redondeado al peso.'
+        offerEndsAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Fin de la oferta. El slider de ofertas cuenta hasta la fecha más próxima y oculta el producto al llegar.
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+          description: Promedio de reseñas. Lo calcula el servidor.
+        reviewCount:
+          type: integer
+          minimum: 0
+          description: Total de reseñas. Lo calcula el servidor.
+        description:
+          type: string
+        size:
+          type: string
+          description: Dato informativo ("5 cm"). Si no viene, no se muestra.
+          example: 5 cm
+        images:
+          type: array
+          minItems: 1
+          description: Primera imagen = principal. Rutas relativas al sitio o URLs absolutas.
+          items:
+            type: string
+        isNew:
+          type: boolean
+          description: Muestra la etiqueta "Nuevo".
+        soldOut:
+          type: boolean
+          description: Deshabilita "Agregar" y muestra "Agotado".
+
+    ProductoEntrada:
+      type: object
+      required: [name, description, category, theme, price, images]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        category:
+          type: string
+          minLength: 1
+          maxLength: 60
+        theme:
+          type: string
+          minLength: 1
+          maxLength: 60
+        collections:
+          type: array
+          items:
+            type: string
+            maxLength: 40
+        price:
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          maximum: 1000000
+        discount:
+          type: integer
+          minimum: 1
+          maximum: 99
+          nullable: true
+        offerEndsAt:
+          type: string
+          format: date-time
+          nullable: true
+        size:
+          type: string
+          maxLength: 40
+          nullable: true
+        images:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 500
+        isNew:
+          type: boolean
+        soldOut:
+          type: boolean
+
+    ResenaDestacada:
+      type: object
+      required: [id, author, rating, comment, featured]
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+          nullable: true
+        author:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+        verifiedPurchase:
+          type: boolean
+        featured:
+          type: boolean
+
+    ResenaProducto:
+      type: object
+      required: [id, author, rating, comment]
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        author:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        title:
+          type: string
+        comment:
+          type: string
+        date:
+          type: string
+          description: '`YYYY-MM-DD` (el frontend usa los primeros 10 caracteres).'
+          example: '2026-11-20'
+        verifiedPurchase:
+          type: boolean
+
+    ResenasProducto:
+      type: object
+      required: [average, total, reviews]
+      properties:
+        average:
+          type: number
+          minimum: 0
+          maximum: 5
+        total:
+          type: integer
+          minimum: 0
+        distribution:
+          type: object
+          nullable: true
+          description: Total por número de estrellas. Sin ella la ficha no dibuja las barras.
+          properties:
+            '5':
+              type: integer
+            '4':
+              type: integer
+            '3':
+              type: integer
+            '2':
+              type: integer
+            '1':
+              type: integer
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResenaProducto'
+
+    Novedad:
+      type: object
+      required: [id, slug, category, title, excerpt, image]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        url:
+          type: string
+          nullable: true
+          description: '`null` = el título no es enlace.'
+        category:
+          type: string
+        title:
+          type: string
+        excerpt:
+          type: string
+        image:
+          type: string
+        imageAlt:
+          type: string
+        readingTime:
+          type: integer
+          description: Minutos de lectura.
+        publishedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    Tienda:
+      type: object
+      properties:
+        announcement:
+          type: object
+          required: [active, text]
+          properties:
+            active:
+              type: boolean
+            text:
+              type: string
+            code:
+              type: string
+              nullable: true
+        collections:
+          type: array
+          items:
+            type: object
+            required: [name, url]
+            properties:
+              name:
+                type: string
+              url:
+                type: string
+        freeShippingFrom:
+          type: number
+          nullable: true
+          description: Monto desde el cual el envío estándar es gratis. Si falta o es `null`, el carrito no muestra la barra de envío gratis.
+
+    ItemCarrito:
+      type: object
+      required: [id, cantidad]
+      properties:
+        id:
+          type: integer
+        cantidad:
+          type: integer
+          minimum: 1
+          maximum: 10
+
+    CotizacionEntrada:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemCarrito'
+        codigo:
+          type: string
+          nullable: true
+        envio:
+          type: string
+          nullable: true
+        codigoPostal:
+          type: string
+          pattern: '^\d{5}$'
+          nullable: true
+
+    LineaCotizacion:
+      type: object
+      required: [id, nombre, cantidad, precioUnitario, subtotal]
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        detalle:
+          type: string
+          example: Figuras articuladas · 5 cm
+        imagen:
+          type: string
+        cantidad:
+          type: integer
+        precioUnitario:
+          type: number
+        subtotal:
+          type: number
+
+    OpcionEnvio:
+      type: object
+      required: [id, nombre, costo]
+      properties:
+        id:
+          type: string
+          example: standard
+        nombre:
+          type: string
+          example: Envío estándar
+        plazo:
+          type: string
+          description: Texto informativo opcional. Si no viene, no se muestra nada.
+        costo:
+          type: number
+
+    MetodoPago:
+      type: object
+      required: [id, nombre]
+      properties:
+        id:
+          type: string
+          enum: [card, transfer, oxxo]
+        nombre:
+          type: string
+        detalle:
+          type: string
+
+    Cotizacion:
+      type: object
+      required: [lineas, subtotal, codigo, porcentaje, descuento, opcionesEnvio, envio, faltanteEnvioGratis, metodosPago, total]
+      properties:
+        lineas:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineaCotizacion'
+        subtotal:
+          type: number
+        codigo:
+          type: string
+          nullable: true
+        codigoError:
+          type: string
+          nullable: true
+        porcentaje:
+          type: number
+        descuento:
+          type: number
+        opcionesEnvio:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OpcionEnvio'
+        envio:
+          $ref: '#/components/schemas/OpcionEnvio'
+        faltanteEnvioGratis:
+          type: number
+        metodosPago:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/MetodoPago'
+        total:
+          type: number
+
+    PedidoEntrada:
+      type: object
+      required: [cliente, direccion, items, envio, pago, aceptaTerminos]
+      properties:
+        cliente:
+          type: object
+          required: [email, telefono, nombre, apellidos]
+          properties:
+            email:
+              type: string
+              format: email
+            telefono:
+              type: string
+              pattern: '^\d{10}$'
+              example: '5512345678'
+            nombre:
+              type: string
+            apellidos:
+              type: string
+            aceptaNovedades:
+              type: boolean
+        direccion:
+          type: object
+          required: [calle, colonia, codigoPostal, ciudad, estado]
+          properties:
+            calle:
+              type: string
+            colonia:
+              type: string
+            codigoPostal:
+              type: string
+              pattern: '^\d{5}$'
+              example: '06000'
+            ciudad:
+              type: string
+            estado:
+              type: string
+            referencias:
+              type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemCarrito'
+        codigo:
+          type: string
+          nullable: true
+        envio:
+          type: string
+          example: standard
+        pago:
+          type: string
+          enum: [card, transfer, oxxo]
+        aceptaTerminos:
+          type: boolean
+
+    PagoPedido:
+      type: object
+      required: [metodo]
+      properties:
+        metodo:
+          type: string
+          enum: [card, transfer, oxxo]
+        redirectUrl:
+          type: string
+          nullable: true
+        referencia:
+          type: string
+          nullable: true
+        clabe:
+          type: string
+          nullable: true
+        vence:
+          type: string
+          nullable: true
+          example: 5 de diciembre de 2026
+
+    PedidoCreado:
+      type: object
+      required: [numero, total, estado, pago]
+      properties:
+        numero:
+          type: string
+          example: IMP-004512
+        total:
+          type: number
+        estado:
+          $ref: '#/components/schemas/EstadoPedido'
+        pago:
+          $ref: '#/components/schemas/PagoPedido'
+
+    EstadoPedido:
+      type: string
+      description: Un valor distinto se muestra tal cual como "pendiente".
+      enum: [pendiente_pago, pagado, en_produccion, enviado, entregado, cancelado]
+
+    Usuario:
+      type: object
+      required: [nombre, apellido, correo]
+      properties:
+        nombre:
+          type: string
+        apellido:
+          type: string
+        correo:
+          type: string
+          format: email
+        telefono:
+          type: string
+          pattern: '^(\d{10})?$'
+          description: 10 dígitos o vacío.
+          example: '5512345678'
+
+    PedidoResumen:
+      type: object
+      required: [numero, fecha, estado, total]
+      properties:
+        numero:
+          type: string
+        fecha:
+          type: string
+          format: date-time
+        estado:
+          $ref: '#/components/schemas/EstadoPedido'
+        total:
+          type: number
+
+    PedidoDetalle:
+      type: object
+      required: [numero, fecha, estado, articulos, subtotal, descuento, envio, total, direccion, pago]
+      properties:
+        numero:
+          type: string
+        fecha:
+          type: string
+          format: date-time
+        estado:
+          $ref: '#/components/schemas/EstadoPedido'
+        articulos:
+          type: array
+          items:
+            type: object
+            required: [id, nombre, cantidad, precioUnitario, subtotal]
+            properties:
+              id:
+                type: integer
+              nombre:
+                type: string
+              cantidad:
+                type: integer
+              precioUnitario:
+                type: number
+              subtotal:
+                type: number
+              imagen:
+                type: string
+                nullable: true
+        subtotal:
+          type: number
+        descuento:
+          type: number
+        codigo:
+          type: string
+          nullable: true
+        envio:
+          type: object
+          required: [nombre, costo]
+          properties:
+            nombre:
+              type: string
+            costo:
+              type: number
+        total:
+          type: number
+        direccion:
+          type: object
+          description: Copia de la dirección usada al comprar; no cambia si el usuario edita sus direcciones después.
+          required: [calle, colonia, codigoPostal, ciudad, estado]
+          properties:
+            nombre:
+              type: string
+              nullable: true
+            calle:
+              type: string
+            colonia:
+              type: string
+            codigoPostal:
+              type: string
+            ciudad:
+              type: string
+            estado:
+              type: string
+        pago:
+          $ref: '#/components/schemas/PagoPedido'
+        seguimiento:
+          type: object
+          nullable: true
+          description: '`null` hasta que haya guía.'
+          properties:
+            paqueteria:
+              type: string
+            guia:
+              type: string
+            url:
+              type: string
+              nullable: true
+
+    Direccion:
+      type: object
+      required: [id, calle, colonia, codigoPostal, ciudad, estado, principal]
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+          nullable: true
+          example: Casa
+        calle:
+          type: string
+        colonia:
+          type: string
+        codigoPostal:
+          type: string
+        ciudad:
+          type: string
+        estado:
+          type: string
+        principal:
+          type: boolean
+
+    DireccionEntrada:
+      type: object
+      required: [calle, colonia, codigoPostal, ciudad, estado]
+      properties:
+        nombre:
+          type: string
+          nullable: true
+        calle:
+          type: string
+        colonia:
+          type: string
+        codigoPostal:
+          type: string
+          pattern: '^\d{5}$'
+        ciudad:
+          type: string
+        estado:
+          type: string
+        principal:
+          type: boolean
+
+    RegistroEntrada:
+      type: object
+      required: [nombre, correo, telefono, contrasena]
+      properties:
+        nombre:
+          type: string
+          example: Ana López
+        correo:
+          type: string
+          format: email
+        telefono:
+          type: string
+          pattern: '^\d{10}$'
+          example: '5512345678'
+        contrasena:
+          type: string
+          format: password
+
+    LoginEntrada:
+      type: object
+      required: [correo, contrasena]
+      properties:
+        correo:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          format: password
+        recordarme:
+          type: boolean
+
+    Sesion:
+      type: object
+      required: [nombre, correo, rol]
+      properties:
+        nombre:
+          type: string
+        correo:
+          type: string
+          format: email
+        rol:
+          type: string
+          description: El frontend compara sin distinguir mayúsculas. Cualquier otro valor se trata como `cliente`.
+          enum: [cliente, admin]
+        token:
+          type: string
+          description: 'Solo con `autenticacion: token`, en la respuesta de `iniciar-sesion`.'
+
+    ContactoEntrada:
+      type: object
+      required: [nombre, correo, telefono, asunto, mensaje, aceptaPrivacidad]
+      properties:
+        nombre:
+          type: string
+        correo:
+          type: string
+          format: email
+        telefono:
+          type: string
+          pattern: '^\d{10}$'
+        asunto:
+          type: string
+          enum: [cotizacion, pedido, informacion]
+        mensaje:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        aceptaPrivacidad:
+          type: boolean

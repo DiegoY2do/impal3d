@@ -37,8 +37,9 @@
     background: var(--morado-800);
 }
 
-.newsletter h3 {
+.newsletter h2 {
     margin-bottom: 6px;
+    color: inherit;
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 700;
@@ -129,7 +130,8 @@
     height: auto;
 }
 
-.footer-column h5 {
+.footer-column h2 {
+    color: inherit;
     font-family: var(--font-heading);
     font-size: 13px;
     font-weight: 700;
@@ -145,6 +147,10 @@
     font-size: 12px;
     line-height: 1.5;
     overflow-wrap: anywhere;
+}
+
+.footer-contacto li > a {
+    display: block;
 }
 
 .footer-column a:hover {

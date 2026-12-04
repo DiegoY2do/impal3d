@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "productId": null,
+        "author": "Valeria Hernández",
+        "rating": 5,
+        "comment": "El acabado es impecable, casi no se notan las líneas de capa. Llegó muy bien empacado.",
+        "verifiedPurchase": true,
+        "featured": true
+    },
+    {
+        "id": 2,
+        "productId": null,
+        "author": "Ricardo Salazar",
+        "rating": 5,
+        "comment": "Pedí una pieza personalizada y me ayudaron a ajustar el diseño antes de imprimir. Quedó exactamente como la imaginé.",
+        "verifiedPurchase": true,
+        "featured": true
+    },
+    {
+        "id": 3,
+        "productId": null,
+        "author": "Daniela Ortega",
+        "rating": 5,
+        "comment": "Colores bonitos y piezas resistentes. Ya es la tercera vez que compro y siempre quedo contenta con el resultado.",
+        "verifiedPurchase": true,
+        "featured": true
+    }
+]

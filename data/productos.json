@@ -1,213 +1,1038 @@
 [
-    {
+  {
+    "id": 1,
+    "name": "Coraline",
+    "collections": [
+      "vendidos"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.9,
+    "reviewCount": 212,
+    "description": "Figura de Coraline impresa en 3D, con su impermeable amarillo, botas, cabello azul y ojos de botón. Una pieza coleccionable para fans del stop motion y de las historias oscuras con encanto.\n\nIdeal para coleccionar y exhibir en tu escritorio, tu repisa o tu vitrina, o para regalar a quien ama el cine de terror y fantasía.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/coraline-1.webp",
+      "./assets/img/productos/coraline-2.webp",
+      "./assets/img/productos/coraline-3.webp"
+    ],
+    "slug": "figura-coraline",
+    "metaTitle": "Figura de Coraline impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Coraline impresa en 3D con impermeable amarillo, botas y ojos de botón. Un coleccionable para fans del stop motion. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Coraline impresa en 3D con impermeable amarillo, botas y cabello azul, vista frontal",
+      "Figura de Coraline impresa en 3D, vista de perfil",
+      "Figura de Coraline impresa en 3D, vista de tres cuartos con flor amarilla en el cabello"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Oogie Boogie",
+    "collections": [
+      "vendidos"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.8,
+    "reviewCount": 174,
+    "description": "Figura de Oogie Boogie impresa en 3D en verde brillante y con detalle en negro. El rey de los dados en versión miniatura.\n\nUn clásico de El extraño mundo de Jack para tu colección: luce increíble en Halloween, en Navidad o todo el año.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/oogie-boogie-1.webp"
+    ],
+    "slug": "figura-oogie-boogie",
+    "metaTitle": "Figura de Oogie Boogie impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Oogie Boogie impresa en 3D en verde brillante. El rey de los dados de El extraño mundo de Jack para tu colección. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Oogie Boogie impresa en 3D en verde brillante, con argolla para colgar"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Sam",
+    "collections": [
+      "vendidos"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.7,
+    "reviewCount": 305,
+    "description": "Figura de Sam, el pequeño de Trick 'r Treat, impresa en 3D con su máscara de costal, su overol naranja y su bolsa de dulces.\n\nUn coleccionable de culto para fans del cine de Halloween, perfecto para decorar tu escritorio o tu repisa en octubre y todo el año.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/sam-1.webp"
+    ],
+    "slug": "figura-sam-trick-r-treat",
+    "metaTitle": "Figura de Sam de Trick 'r Treat en 3D | IMPAL3D",
+    "metaDescription": "Figura de Sam de Trick 'r Treat impresa en 3D con máscara de costal, overol naranja y bolsa de dulces. Un clásico de Halloween. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Sam de Trick 'r Treat impresa en 3D con máscara de costal, overol naranja y bolsa de dulces"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Tiffany",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 5.0,
+    "reviewCount": 143,
+    "discount": 15,
+    "description": "Figura de Tiffany impresa en 3D, con su cabello rubio, su chamarra de cuero negra, su vestido blanco y una mirada que intimida.\n\nLa novia ideal para el Chucky que llevas dentro. Un coleccionable para fans de la saga de terror, para exhibir o regalar.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/tiffany-1.webp",
+      "./assets/img/productos/tiffany-2.webp",
+      "./assets/img/productos/tiffany-3.webp"
+    ],
+    "slug": "figura-tiffany",
+    "metaTitle": "Figura de Tiffany impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Tiffany impresa en 3D con chamarra de cuero negra y vestido blanco. La novia ideal para los fans de Chucky. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Tiffany impresa en 3D con cabello rubio, chamarra negra y vestido blanco, vista frontal",
+      "Figura de Tiffany impresa en 3D, vista frontal con detalle de la chamarra de cuero",
+      "Figura de Tiffany impresa en 3D, vista de tres cuartos"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Ghostface",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.6,
+    "reviewCount": 98,
+    "discount": 20,
+    "description": "Figura de Ghostface impresa en 3D, con su túnica negra y su máscara blanca inconfundible.\n\n¿Sabes quién llama? Un coleccionable para fans de Scream y del cine slasher, ideal para tu escritorio, tu repisa o para regalar.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/ghostface-1.webp",
+      "./assets/img/productos/ghostface-2.webp",
+      "./assets/img/productos/ghostface-3.webp"
+    ],
+    "slug": "figura-ghostface",
+    "metaTitle": "Figura de Ghostface impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Ghostface impresa en 3D con túnica negra y máscara blanca. Un coleccionable para fans de Scream y del cine de terror. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Ghostface impresa en 3D con túnica negra y máscara blanca, vista frontal",
+      "Figura de Ghostface impresa en 3D, vista de tres cuartos",
+      "Figura de Ghostface impresa en 3D, vista de perfil"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Pennywise",
+    "collections": [
+      "vendidos"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.8,
+    "reviewCount": 261,
+    "description": "Figura de Pennywise impresa en 3D, con su globo rojo, su traje amarillo y detalle en el rostro y las botas.\n\nTodos flotan. Un coleccionable para fans de It (Eso), perfecto para exhibir en tu repisa o para regalar a quien disfruta del terror.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/pennywise-1.webp"
+    ],
+    "slug": "figura-pennywise",
+    "metaTitle": "Figura de Pennywise impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Pennywise impresa en 3D con globo rojo y traje amarillo. Un coleccionable para fans de It (Eso) y del cine de terror. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Pennywise impresa en 3D con globo rojo y traje amarillo"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Michael Myers",
+    "collections": [
+      "vendidos"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.9,
+    "reviewCount": 187,
+    "description": "Figura de Michael Myers impresa en 3D, con su overol azul, su máscara blanca y su cabello castaño.\n\nNo tiene prisa, de todos modos sabe dónde vives. Un coleccionable para fans de Halloween y del cine slasher clásico.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/michael-myers-1.webp",
+      "./assets/img/productos/michael-myers-2.webp",
+      "./assets/img/productos/michael-myers-3.webp"
+    ],
+    "slug": "figura-michael-myers",
+    "metaTitle": "Figura de Michael Myers impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Michael Myers impresa en 3D con overol azul y máscara blanca. Un coleccionable para fans de Halloween. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Michael Myers impresa en 3D con overol azul y máscara blanca, vista frontal",
+      "Figura de Michael Myers impresa en 3D, vista de perfil",
+      "Figura de Michael Myers impresa en 3D, vista de tres cuartos"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Dr. Peste",
+    "collections": [],
+    "category": "Decoración",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.5,
+    "reviewCount": 64,
+    "description": "Dr. Peste, la figura del Doctor de la Peste impresa en 3D, con su máscara de pico, su sombrero negro, su abrigo café y su maletín.\n\nUna pieza oscura y elegante para decorar tu escritorio, tu librero o tu oficina, inspirada en los médicos de la peste de la antigua Europa.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/dr-peste-1.webp"
+    ],
+    "slug": "figura-doctor-de-la-peste",
+    "metaTitle": "Figura del Doctor de la Peste en 3D | IMPAL3D",
+    "metaDescription": "Figura del Doctor de la Peste impresa en 3D con máscara de pico, sombrero y maletín. Decoración oscura y elegante. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura del Doctor de la Peste impresa en 3D con máscara de pico, sombrero negro y maletín"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Freddy Krueger",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Terror",
+    "price": 50,
+    "rating": 4.7,
+    "reviewCount": 129,
+    "discount": 15,
+    "description": "Figura de Freddy Krueger impresa en 3D, con su sombrero rojo, su suéter a rayas rojas y verdes y su rostro cicatrizado.\n\nDuerme, que yo me encargo de arreglarte en la noche. Un coleccionable para fans de Pesadilla en la calle del Infierno.",
+    "size": "5 cm",
+    "images": [
+      "./assets/img/productos/freddy-krueger-1.webp",
+      "./assets/img/productos/freddy-krueger-2.webp",
+      "./assets/img/productos/freddy-krueger-3.webp"
+    ],
+    "slug": "figura-freddy-krueger",
+    "metaTitle": "Figura de Freddy Krueger impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Freddy Krueger impresa en 3D con sombrero rojo y suéter a rayas. Un coleccionable para fans del terror. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Freddy Krueger impresa en 3D con sombrero rojo y suéter a rayas, vista frontal",
+      "Figura de Freddy Krueger impresa en 3D, vista de tres cuartos",
+      "Figura de Freddy Krueger impresa en 3D, vista lateral"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Snoopy de Navidad",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Navidad",
+    "price": 120,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Snoopy patinando con gorro, bufanda y suéter tejidos en rojo, en una figura impresa en 3D con textura de tejido de punto.\n\nUn detalle navideño para tu mesa, tu repisa o tu árbol, y un regalo ideal para fans de Snoopy y de Peanuts.",
+    "size": "8 cm",
+    "images": [
+      "./assets/img/productos/snoopy-navidad-1.webp",
+      "./assets/img/productos/snoopy-navidad-2.webp",
+      "./assets/img/productos/snoopy-navidad-3.webp"
+    ],
+    "slug": "snoopy-navidad",
+    "metaTitle": "Snoopy de Navidad impreso en 3D | IMPAL3D",
+    "metaDescription": "Snoopy navideño impreso en 3D, patinando con gorro, bufanda y suéter tejidos en rojo. Un detalle de Navidad para fans de Peanuts. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Snoopy navideño patinando con gorro, bufanda y suéter tejidos en rojo, impreso en 3D",
+      "Snoopy navideño impreso en 3D, vista de perfil con gorro de pompón",
+      "Snoopy navideño impreso en 3D, vista trasera con suéter tejido"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Árbol de Navidad de Bastón de Caramelo",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Decoración",
+    "theme": "Navidad",
+    "price": 150,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Árbol de Navidad decorativo en espiral rojo y blanco, inspirado en los bastones de caramelo y coronado con una estrella roja. Impreso en 3D.\n\nUn adorno navideño diferente para tu mesa, tu repisa o tu escritorio. Úsalo como centro de mesa pequeño o como detalle para regalar en Navidad.",
+    "size": "12 cm",
+    "images": [
+      "./assets/img/productos/arbol-baston-1.webp",
+      "./assets/img/productos/arbol-baston-2.webp"
+    ],
+    "slug": "arbol-navidad-baston-caramelo",
+    "metaTitle": "Árbol de Navidad bastón de caramelo en 3D | IMPAL3D",
+    "metaDescription": "Árbol de Navidad decorativo en espiral rojo y blanco, inspirado en los bastones de caramelo e impreso en 3D. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Árbol de Navidad en espiral rojo y blanco tipo bastón de caramelo con estrella roja, impreso en 3D",
+      "Árbol de Navidad de bastón de caramelo impreso en 3D, vista lateral"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Adornos de Estrella de Navidad",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Decoración",
+    "theme": "Navidad",
+    "price": 90,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 20,
+    "description": "Adornos de estrella de Navidad impresos en 3D, con textura que imita el tejido de punto y centro calado. Disponibles en vino, blanco y dorado.\n\nCuélgalos en el árbol, en una guirnalda o en una ventana, o úsalos como detalle para decorar tus regalos.",
+    "size": "7 cm",
+    "images": [
+      "./assets/img/productos/estrellas-1.webp",
+      "./assets/img/productos/estrellas-2.webp"
+    ],
+    "slug": "adornos-estrella-navidad",
+    "metaTitle": "Adornos de estrella de Navidad en 3D | IMPAL3D",
+    "metaDescription": "Adornos de estrella de Navidad con textura tejida, impresos en 3D, en vino, blanco y dorado. Para colgar en el árbol. Consíguelos en IMPAL3D.",
+    "imageAlts": [
+      "Adornos de estrella de Navidad con textura tejida en vino, blanco y dorado para colgar en el árbol",
+      "Estrellas navideñas impresas en 3D con textura tejida en dorado, vino y blanco, vista superior"
+    ],
+    "variants": [
+      {
         "id": 1,
-        "nombre": "Coraline",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "ofertas",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 5000,
-        "rating": 4.9,
-        "resenas": 212,
-        "desc": 50,
-        "descripcion": "Calavera decorativa con patrón Voronoi calado, impresa capa por capa en PLA+ seda dorado. Ligera, resistente y con juegos de luz y sombra que solo la impresión 3D hace posibles.",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/coraline.webp"
-        ]
-    },
-    {
+        "sku": "DEC-0114-VI",
+        "color": "Vino",
+        "size": null,
+        "price": 90,
+        "stock": 0
+      },
+      {
         "id": 2,
-        "nombre": "oogie boogie",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "ofertas",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.8,
-        "resenas": 174,
-        "nuevo": true,
-        "desc": 20,
-        "descripcion": "Figura inspirada en el fantastico mundo de Jack",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Oogie-Boogie.webp"
-        ]
-    },
-    {
+        "sku": "DEC-0114-BL",
+        "color": "Blanco",
+        "size": null,
+        "price": 90,
+        "stock": 0
+      },
+      {
         "id": 3,
-        "nombre": "Sam",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "ofertas",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.7,
-        "resenas": 305,
-        "nuevo": true,
-        "desc": 20,
-        "descripcion": "Figura impresa en 3D inspirada en la pelicula de Trick or treat ",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/sam.webp"
-        ]
-    },
-    {
+        "sku": "DEC-0114-DO",
+        "color": "Dorado",
+        "size": null,
+        "price": 90,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Santa Tejido",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Navidad",
+    "price": 140,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 15,
+    "description": "Santa Claus sentado, con gorro rojo, barba blanca y botas negras, en una figura impresa en 3D con acabado que imita el tejido de punto.\n\nUna figura navideña para decorar tu repisa, tu mesa o tu árbol, y un regalo original para quien ama la Navidad.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/santa-tejido-1.webp",
+      "./assets/img/productos/santa-tejido-2.webp",
+      "./assets/img/productos/santa-tejido-3.webp"
+    ],
+    "slug": "santa-claus-tejido",
+    "metaTitle": "Santa Claus tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Santa Claus tejido impreso en 3D, sentado con gorro rojo y barba blanca. Una figura navideña para tu repisa, mesa o árbol. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Santa Claus tejido sentado con gorro rojo y barba blanca, figura impresa en 3D, vista frontal",
+      "Santa Claus tejido impreso en 3D, vista de perfil",
+      "Santa Claus tejido impreso en 3D, vista trasera"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Muñeco de Nieve Tejido",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Navidad",
+    "price": 140,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 15,
+    "description": "Muñeco de nieve con gorro y bufanda rojos, nariz naranja y textura de tejido de punto, impreso en 3D en varios colores.\n\nUn adorno navideño tierno para tu escritorio, tu repisa o la mesa de la cena. Combina con el resto de tu colección navideña.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/muneco-nieve-1.webp",
+      "./assets/img/productos/muneco-nieve-2.webp",
+      "./assets/img/productos/muneco-nieve-3.webp"
+    ],
+    "slug": "muneco-de-nieve-tejido",
+    "metaTitle": "Muñeco de nieve tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Muñeco de nieve con gorro y bufanda rojos y textura tejida, impreso en 3D. Un adorno navideño tierno para decorar. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Muñeco de nieve tejido con gorro y bufanda rojos y nariz naranja, impreso en 3D, vista frontal",
+      "Muñeco de nieve tejido impreso en 3D, vista de perfil con gorro de pompón",
+      "Muñeco de nieve tejido impreso en 3D, vista trasera"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Reno Rodolfo",
+    "collections": [],
+    "category": "Figuras articuladas",
+    "theme": "Navidad",
+    "price": 140,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Reno Rodolfo sentadito, con nariz roja, cuernos café y textura de tejido de punto, impreso en 3D.\n\nUn detalle navideño tierno para decorar, regalar o acompañar al resto de tus figuras de Navidad.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/reno-1.webp",
+      "./assets/img/productos/reno-2.webp",
+      "./assets/img/productos/reno-3.webp"
+    ],
+    "slug": "reno-rodolfo-tejido",
+    "metaTitle": "Reno Rodolfo tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Reno Rodolfo sentadito con nariz roja y textura tejida, impreso en 3D. Un detalle navideño para decorar o regalar. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Reno Rodolfo sentado con nariz roja y textura tejida, figura impresa en 3D, vista frontal",
+      "Reno Rodolfo con cuernos café y nariz roja, impreso en 3D, vista frontal de cerca",
+      "Reno Rodolfo impreso en 3D con textura tejida, vista de perfil"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Galleta de Jengibre Articulada",
+    "collections": [],
+    "category": "Llaveros",
+    "theme": "Navidad",
+    "price": 60,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Galleta de jengibre articulada con argolla de llavero, impresa en 3D con botones de colores y detalles en blanco y rojo.\n\nLlévala en tus llaves o tu mochila, o cuélgala en el árbol de Navidad. Un detalle navideño que además se mueve.",
+    "size": "6 cm",
+    "images": [
+      "./assets/img/productos/galleta-jengibre-1.webp"
+    ],
+    "slug": "llavero-galleta-jengibre-articulada",
+    "metaTitle": "Llavero galleta de jengibre articulada | IMPAL3D",
+    "metaDescription": "Llavero de galleta de jengibre articulada impresa en 3D, con botones de colores. Un detalle navideño para tu mochila o árbol. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Galleta de jengibre articulada con argolla de llavero, impresa en 3D con botones azules"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Grinch Navideño",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Navidad",
+    "price": 130,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Grinch navideño sentado, con gorro de Santa, abrigo rojo y ojos saltones, impreso en 3D en colores vivos.\n\nUna figura divertida para fans de El Grinch que quieren decorar la Navidad con algo distinto: luce genial en tu repisa o tu escritorio.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/grinch-1.webp",
+      "./assets/img/productos/grinch-2.webp",
+      "./assets/img/productos/grinch-3.webp",
+      "./assets/img/productos/grinch-4.webp"
+    ],
+    "slug": "grinch-navideno",
+    "metaTitle": "Grinch navideño impreso en 3D | IMPAL3D",
+    "metaDescription": "Grinch navideño impreso en 3D, sentado con gorro de Santa y abrigo rojo. Una figura divertida para decorar la Navidad. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Grinch navideño sentado con gorro de Santa y abrigo rojo, impreso en 3D, vista frontal",
+      "Grinch navideño impreso en 3D, vista de perfil",
+      "Grinch navideño impreso en 3D, vista de tres cuartos por detrás",
+      "Grinch navideño impreso en 3D, vista de tres cuartos"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Sonic Navideño",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Videojuegos",
+    "price": 180,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Sonic navideño con gorro y traje de Santa, pulgar arriba y un regalo en la mano, impreso en 3D a todo color.\n\nUn coleccionable para fans de Sonic y de los videojuegos, ideal como regalo de Navidad o para tu escritorio gamer.",
+    "size": "14 cm",
+    "images": [
+      "./assets/img/productos/sonic-1.webp",
+      "./assets/img/productos/sonic-2.webp",
+      "./assets/img/productos/sonic-3.webp",
+      "./assets/img/productos/sonic-4.webp"
+    ],
+    "slug": "sonic-navideno",
+    "metaTitle": "Sonic navideño impreso en 3D | IMPAL3D",
+    "metaDescription": "Sonic navideño impreso en 3D a todo color, con gorro de Santa y un regalo en la mano. Un regalo ideal para fans de Sonic. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Sonic navideño con gorro de Santa, pulgar arriba y un regalo, impreso en 3D, vista frontal",
+      "Sonic navideño impreso en 3D, vista de perfil con regalo",
+      "Sonic navideño impreso en 3D, vista trasera con sus púas azules",
+      "Sonic navideño impreso en 3D, vista de tres cuartos"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Supra MK4",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Modelos a escala",
+    "theme": "Autos",
+    "price": 250,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Modelo a escala del Supra MK4, un deportivo clásico japonés, impreso en 3D con detalle en rines, faros y carrocería. Disponible en azul y rojo.\n\nUna pieza para fans de los autos y del JDM, ideal para tu escritorio, tu estante o tu colección de autos a escala.",
+    "size": "12 cm",
+    "images": [
+      "./assets/img/productos/supra-mk4-1.webp",
+      "./assets/img/productos/supra-mk4-2.webp",
+      "./assets/img/productos/supra-mk4-3.webp"
+    ],
+    "slug": "supra-mk4-modelo-a-escala",
+    "metaTitle": "Supra MK4 a escala impreso en 3D | IMPAL3D",
+    "metaDescription": "Modelo a escala del Supra MK4 impreso en 3D, con detalle en rines y carrocería, en azul o rojo. Para fans del JDM. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Modelo a escala del Supra MK4 azul impreso en 3D, vista frontal de tres cuartos",
+      "Modelo a escala del Supra MK4 rojo impreso en 3D, vista frontal de tres cuartos",
+      "Modelo a escala del Supra MK4 rojo impreso en 3D, vista trasera con alerón"
+    ],
+    "variants": [
+      {
         "id": 4,
-        "nombre": "Tiffany",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 5.0,
-        "resenas": 143,
-        "descripcion": "La novia ideal para el Chucky que llevas dentro",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/tiffany.webp"
-        ]
-    },
-    {
+        "sku": "ESC-0121-AZ",
+        "color": "Azul",
+        "size": null,
+        "price": 250,
+        "stock": 0
+      },
+      {
         "id": 5,
-        "nombre": "Ghostface",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "ofertas",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.6,
-        "resenas": 98,
-        "descripcion": "wasaaaaa",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Ghostface.webp"
-        ]
-    },
-    {
+        "sku": "ESC-0121-RO",
+        "color": "Rojo",
+        "size": null,
+        "price": 250,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Maceta ZenFlow",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Hogar",
+    "theme": "Hogar",
+    "price": 220,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 10,
+    "description": "Maceta ZenFlow de diseño ondulado en color café, impresa en 3D, con interior negro. Se compone de dos piezas: la maceta exterior y un contenedor interior.\n\nIdeal para suculentas, cactus y otras plantas pequeñas, o para organizar lápices y objetos en tu escritorio.",
+    "size": "11 cm",
+    "images": [
+      "./assets/img/productos/maceta-zenflow-1.webp",
+      "./assets/img/productos/maceta-zenflow-2.webp",
+      "./assets/img/productos/maceta-zenflow-3.webp"
+    ],
+    "slug": "maceta-zenflow",
+    "metaTitle": "Maceta ZenFlow impresa en 3D | IMPAL3D",
+    "metaDescription": "Maceta ZenFlow impresa en 3D con diseño ondulado e interior negro de dos piezas. Ideal para suculentas y plantas pequeñas. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Maceta ZenFlow de diseño ondulado en color café con interior negro, impresa en 3D",
+      "Maceta ZenFlow impresa en 3D, vista de cerca del interior negro",
+      "Maceta ZenFlow impresa en 3D separada en sus dos piezas: maceta exterior y contenedor interior negro"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Mapache Tímido",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 140,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Mapache con textura de tejido de punto que se tapa la cara con las manos, impreso en 3D en tonos grises, negro y blanco.\n\nUna figura tierna y divertida para tu escritorio o tu repisa, y un regalo original para quien ama los mapaches.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/mapache-1.webp",
+      "./assets/img/productos/mapache-2.webp",
+      "./assets/img/productos/mapache-3.webp"
+    ],
+    "slug": "mapache-timido-tejido",
+    "metaTitle": "Mapache tímido tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Mapache tejido impreso en 3D que se tapa la cara con las manos. Una figura tierna para tu escritorio o repisa. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Mapache tejido que se tapa la cara con las manos, figura impresa en 3D, vista de tres cuartos",
+      "Mapache tejido impreso en 3D con cola rayada, vista de perfil",
+      "Mapache tejido impreso en 3D, vista frontal con antifaz blanco y negro"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Panda Flojito",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 90,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 10,
+    "description": "Panda articulado acostado y relajado, impreso en 3D en blanco y negro.\n\nUna figura divertida para tu escritorio, ideal para fans de los pandas y para regalar a quien siempre quiere descansar.",
+    "size": "10 cm",
+    "images": [
+      "./assets/img/productos/panda-1.webp",
+      "./assets/img/productos/panda-2.webp"
+    ],
+    "slug": "panda-articulado-flojito",
+    "metaTitle": "Panda articulado impreso en 3D | IMPAL3D",
+    "metaDescription": "Panda articulado impreso en 3D, acostado y relajado, en blanco y negro. Una figura divertida para tu escritorio. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Panda articulado acostado y relajado, figura impresa en 3D en blanco y negro",
+      "Panda articulado impreso en 3D, vista lateral"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Osito Corazón",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Regalos",
+    "price": 140,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 15,
+    "description": "Osito café con textura de tejido de punto que abraza un corazón rojo, con patitas beige, impreso en 3D.\n\nUn regalo ideal para San Valentín, aniversarios o cumpleaños, que además decora tu repisa o tu escritorio.",
+    "size": "9 cm",
+    "images": [
+      "./assets/img/productos/osito-corazon-1.webp",
+      "./assets/img/productos/osito-corazon-2.webp",
+      "./assets/img/productos/osito-corazon-3.webp"
+    ],
+    "slug": "osito-corazon-tejido",
+    "metaTitle": "Osito con corazón tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Osito tejido que abraza un corazón rojo, impreso en 3D. Un regalo ideal para San Valentín, aniversarios o cumpleaños. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Osito tejido abrazando un corazón rojo, figura impresa en 3D, vista frontal",
+      "Osito tejido con corazón rojo impreso en 3D, vista de perfil",
+      "Osito tejido con corazón rojo impreso en 3D, vista de tres cuartos por detrás"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Huevo de Dragón Giratorio",
+    "collections": [],
+    "category": "Figuras articuladas",
+    "theme": "Fantasía",
+    "price": 110,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Huevo de dragón giratorio impreso en 3D, con relieve en espiral y detalles grabados. Disponible en rojo y negro o en azul y verde.\n\nPerfecto para fans de los dragones y la fantasía, como pieza decorativa, para tener entre las manos o como regalo original.",
+    "size": "8 cm",
+    "images": [
+      "./assets/img/productos/huevo-dragon-1.webp",
+      "./assets/img/productos/huevo-dragon-2.webp",
+      "./assets/img/productos/huevo-dragon-3.webp"
+    ],
+    "slug": "huevo-de-dragon-giratorio",
+    "metaTitle": "Huevo de dragón giratorio impreso en 3D | IMPAL3D",
+    "metaDescription": "Huevo de dragón giratorio impreso en 3D con relieve en espiral, en rojo y negro o azul y verde. Para fans de la fantasía. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Huevo de dragón rojo y negro con relieve en espiral, impreso en 3D",
+      "Huevo de dragón azul y verde con relieve en espiral, impreso en 3D",
+      "Dos huevos de dragón impresos en 3D, uno azul y verde y otro rojo y negro"
+    ],
+    "variants": [
+      {
         "id": 6,
-        "nombre": "Pennywise",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "ofertas",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.8,
-        "resenas": 261,
-        "descripcion": "Todos flotan",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Pennywise.webp"
-        ]
-    },
-    {
+        "sku": "ART-0126-RN",
+        "color": "Rojo y negro",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      },
+      {
         "id": 7,
-        "nombre": "Michael Myers",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.9,
-        "resenas": 187,
-        "descripcion": "No tiene prisa de todos modos sabe donde vives",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Michael-Myers.webp"
-        ]
-    },
-    {
+        "sku": "ART-0126-AV",
+        "color": "Azul y verde",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Rosa de Punto en Maceta",
+    "collections": [
+      "ofertas"
+    ],
+    "category": "Decoración",
+    "theme": "Regalos",
+    "price": 130,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "discount": 10,
+    "description": "Rosa roja con acabado de punto, hojas verdes y maceta tipo cuerda, impresa en 3D.\n\nUn detalle romántico que no se marchita: ideal para San Valentín, aniversarios, el Día de las Madres o para decorar tu escritorio.",
+    "size": "10 cm",
+    "images": [
+      "./assets/img/productos/rosa-punto-1.webp",
+      "./assets/img/productos/rosa-punto-2.webp"
+    ],
+    "slug": "rosa-de-punto-en-maceta",
+    "metaTitle": "Rosa de punto en maceta impresa en 3D | IMPAL3D",
+    "metaDescription": "Rosa de punto en maceta tipo cuerda impresa en 3D. Un detalle romántico que no se marchita, ideal para regalar. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Rosa roja de punto con hojas verdes en maceta tipo cuerda, impresa en 3D",
+      "Rosa de punto en maceta impresa en 3D, detalle de pétalos y hojas"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Dragón Articulado Azul",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Fantasía",
+    "price": 200,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Dragón articulado azul con espinas blancas, impreso en 3D, con cuerpo flexible que adopta distintas posiciones.\n\nUna pieza espectacular para fans de los dragones y la fantasía: acomódalo enrollado, extendido o en la pose que prefieras sobre tu escritorio o tu estante.",
+    "size": "35 cm",
+    "images": [
+      "./assets/img/productos/dragon-azul-1.webp",
+      "./assets/img/productos/dragon-azul-2.webp",
+      "./assets/img/productos/dragon-azul-3.webp",
+      "./assets/img/productos/dragon-azul-4.webp"
+    ],
+    "slug": "dragon-articulado-azul",
+    "metaTitle": "Dragón articulado azul impreso en 3D | IMPAL3D",
+    "metaDescription": "Dragón articulado azul con espinas blancas impreso en 3D, con cuerpo flexible para armar distintas poses. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Dragón articulado azul con espinas blancas impreso en 3D, en pose con la cola levantada",
+      "Dragón articulado azul impreso en 3D, vista lateral con el cuerpo enrollado",
+      "Dragón articulado azul impreso en 3D, extendido sobre una superficie",
+      "Dragón articulado azul impreso en 3D, vista de tres cuartos"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Pulpo Articulado",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 110,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Pulpo articulado con tentáculos flexibles, impreso en 3D. Disponible en azul, verde, amarillo y rojo.\n\nAcomoda sus tentáculos en distintas poses: una figura flexible y divertida para tu escritorio y un regalo original para fans de los animales marinos.",
+    "size": "15 cm",
+    "images": [
+      "./assets/img/productos/pulpo-1.webp",
+      "./assets/img/productos/pulpo-2.webp",
+      "./assets/img/productos/pulpo-3.webp"
+    ],
+    "slug": "pulpo-articulado",
+    "metaTitle": "Pulpo articulado impreso en 3D | IMPAL3D",
+    "metaDescription": "Pulpo articulado impreso en 3D con tentáculos flexibles, en azul, verde, amarillo y rojo. Una figura divertida para tu escritorio. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Cuatro pulpos articulados impresos en 3D en azul, verde, amarillo y rojo",
+      "Pulpos articulados impresos en 3D en verde y amarillo",
+      "Pulpos articulados impresos en 3D en azul y rojo"
+    ],
+    "variants": [
+      {
         "id": 8,
-        "nombre": "Dr. Peste",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.5,
-        "resenas": 64,
-        "descripcion": "Ni tiene el covid",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Dr. Peste.webp"
-        ]
-    },
-    {
+        "sku": "ART-0129-AZ",
+        "color": "Azul",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      },
+      {
         "id": 9,
-        "nombre": "Freddy Krueger",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.7,
-        "resenas": 129,
-        "descripcion": "Duerme, que yo me encargo de arreglarte en la noche.",
-        "tamaño": "5",
-        "imagenes": [
-            "./assets/img/productos/Freddy Krueger.webp"
-        ]
-    },
-    {
+        "sku": "ART-0129-VE",
+        "color": "Verde",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      },
+      {
         "id": 10,
-        "nombre": "Merlina",
-        "colecciones": [
-            "Terror",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Terror",
-        "precio": 50,
-        "rating": 4.9,
-        "resenas": 233,
-        "descripcion": "No soy antisocial, solamente la humanidad me parece decepcionante",
-        "tamaño": "5",
-        "imagenes": [
-            "https://images.cults3d.com/pZW2zB34Juezii6goz14Gn3yvew=/516x516/filters:no_upscale():format(webp)/https://fbi.cults3d.com/uploaders/33914878/illustration-file/4911b2cb-f858-40da-b216-11f77530e993/1.jpg"
-        ]
-    },
-    {
+        "sku": "ART-0129-AM",
+        "color": "Amarillo",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      },
+      {
         "id": 11,
-        "nombre": "Uchiha Sasuke",
-        "colecciones": [
-            "Anime",
-            "destacados",
-            "vendidos"
-        ],
-        "categoria": "Anime",
-        "precio": 500,
-        "rating": 0.0,
-        "resenas": 0,
-        "nuevo": true,
-        "descripcion": "Each part of the model is separated by color, allowing you to easily print them without the need for AMS. The pieces are designed with precise tolerances, making them simple to assemble and ensuring a smooth, hassle-free building process.\n\nThe package includes STL and 3MF files that I have arranged and optimized by color to make printing easier and require as little support as possible.",
-        "tamaño": "31",
-        "imagenes": [
-            "./assets/img/productos/Mo-hinh-chien-binh-toc-den-cam-k.webp",
-            "./assets/img/productos/IMG_1433.webp",
-            "./assets/img/productos/IMG_1414.webp"
-        ]
-    }
+        "sku": "ART-0129-RO",
+        "color": "Rojo",
+        "size": null,
+        "price": 110,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Capibara Tejido",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 150,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "description": "Capibara sentado con textura que imita el tejido de punto, impreso en 3D en tonos café claro y café.\n\nUna figura tierna del animal favorito de internet, perfecta para tu escritorio, tu repisa o como regalo para fans de las capibaras.",
+    "size": "10 cm",
+    "images": [
+      "./assets/img/productos/capibara-1.webp",
+      "./assets/img/productos/capibara-2.webp",
+      "./assets/img/productos/capibara-3.webp"
+    ],
+    "slug": "capibara-tejido",
+    "metaTitle": "Capibara tejido impreso en 3D | IMPAL3D",
+    "metaDescription": "Capibara tejido sentado, impreso en 3D con textura de tejido de punto. Una figura tierna para fans de las capibaras. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Capibara sentado con textura de tejido de punto, figura impresa en 3D, vista de tres cuartos",
+      "Capibara tejido impreso en 3D, vista de perfil",
+      "Capibara tejido impreso en 3D, vista frontal"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Capibaras Mini Articuladas",
+    "collections": [],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 70,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Capibaras mini articuladas con ojos de color, impresas en 3D en tono claro.\n\nColecciónalas en grupo y forma tu propia manada para exhibir en tu escritorio o para regalar.",
+    "size": "4 cm",
+    "images": [
+      "./assets/img/productos/capibaras-mini-1.webp"
+    ],
+    "slug": "capibaras-mini-articuladas",
+    "metaTitle": "Capibaras mini articuladas en 3D | IMPAL3D",
+    "metaDescription": "Capibaras mini articuladas impresas en 3D con ojos de color. Colecciónalas en grupo para tu escritorio. Consíguelas en IMPAL3D.",
+    "imageAlts": [
+      "Capibaras mini articuladas impresas en 3D con ojos de color, formando una manada"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Gatito Negro Articulado",
+    "collections": [],
+    "category": "Figuras articuladas",
+    "theme": "Animales",
+    "price": 100,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Gatito negro articulado con ojos expresivos y cola levantada, impreso en 3D. Se imprime con ojos amarillos y orejas rosas, o con ojos azules y orejas moradas.\n\nUn compañero para tu escritorio y un regalo ideal para amantes de los gatos.",
+    "size": "8 cm",
+    "images": [
+      "./assets/img/productos/gatito-negro-1.webp",
+      "./assets/img/productos/gatito-negro-2.webp"
+    ],
+    "slug": "gatito-negro-articulado",
+    "metaTitle": "Gatito negro articulado impreso en 3D | IMPAL3D",
+    "metaDescription": "Gatito negro articulado impreso en 3D, con ojos expresivos y cola levantada. Un regalo para amantes de los gatos. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Gatito negro articulado con ojos amarillos y orejas rosas, impreso en 3D",
+      "Gatito negro articulado con ojos azules y orejas moradas, impreso en 3D"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Monstruitos Tiernos",
+    "collections": [],
+    "category": "Llaveros",
+    "theme": "Kawaii",
+    "price": 50,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Monstruitos tiernos con cuernos y ojos grandes, en blanco y negro, impresos en 3D para usar como llavero o adorno.\n\nCuélgalos en tu mochila, tus llaves o tu cuarto: un detalle kawaii y original para regalar.",
+    "size": "6 cm",
+    "images": [
+      "./assets/img/productos/monstruitos-1.webp"
+    ],
+    "slug": "llavero-monstruitos-tiernos",
+    "metaTitle": "Llaveros de monstruitos tiernos en 3D | IMPAL3D",
+    "metaDescription": "Llaveros de monstruitos tiernos en blanco y negro con cuernos, impresos en 3D. Un detalle kawaii para tu mochila. Consíguelos en IMPAL3D.",
+    "imageAlts": [
+      "Llaveros de monstruitos tiernos con cuernos en blanco y negro, impresos en 3D"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Llavero Estetoscopio",
+    "collections": [],
+    "category": "Llaveros",
+    "theme": "Personalizados",
+    "price": 40,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Llavero ovalado en azul con un estetoscopio grabado en negro, impreso en 3D.\n\nUn detalle ideal para médicos, enfermeras y estudiantes de medicina, o para regalar al personal de salud.",
+    "size": "6 cm",
+    "images": [
+      "./assets/img/productos/llavero-estetoscopio-1.webp"
+    ],
+    "slug": "llavero-estetoscopio",
+    "metaTitle": "Llavero de estetoscopio para médicos | IMPAL3D",
+    "metaDescription": "Llavero ovalado azul con estetoscopio impreso en 3D. Un detalle para médicos, enfermeras y estudiantes de medicina. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Llaveros ovalados azules con estetoscopio impresos en 3D, para médicos y enfermeras"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Llavero Graduación Personalizado",
+    "collections": [],
+    "category": "Llaveros",
+    "theme": "Personalizados",
+    "price": 45,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Llavero de graduación personalizado con birrete y el nombre que indiques, impreso en 3D y con argolla metálica.\n\nUn recuerdo ideal para regalar a tus compañeros, amigos o invitados de la graduación: pídelo con el nombre de cada graduado.",
+    "size": "6 cm",
+    "images": [
+      "./assets/img/productos/llavero-graduacion-1.webp"
+    ],
+    "slug": "llavero-graduacion-personalizado",
+    "metaTitle": "Llavero de graduación personalizado | IMPAL3D",
+    "metaDescription": "Llavero de graduación personalizado con birrete y el nombre que elijas, impreso en 3D. Un recuerdo ideal. Pídelo en IMPAL3D.",
+    "imageAlts": [
+      "Llaveros de graduación con birrete y nombre personalizado, impresos en 3D con argolla metálica"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Kuromi",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Figuras articuladas",
+    "theme": "Kawaii",
+    "price": 160,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Figura de Kuromi sentada, con capucha negra de orejas en punta, calavera rosa y detalles en blanco, impresa en 3D a varios colores.\n\nUn coleccionable kawaii con toque rebelde, ideal para fans de Sanrio y para decorar tu escritorio.",
+    "size": "11 cm",
+    "images": [
+      "./assets/img/productos/kuromi-1.webp"
+    ],
+    "slug": "figura-kuromi",
+    "metaTitle": "Figura de Kuromi impresa en 3D | IMPAL3D",
+    "metaDescription": "Figura de Kuromi impresa en 3D, sentada con capucha negra, orejas en punta y calavera rosa. Para fans de Sanrio. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Figura de Kuromi sentada con capucha negra, orejas en punta y calavera rosa, impresa en 3D"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Pico Pixelado",
+    "collections": [],
+    "category": "Decoración",
+    "theme": "Videojuegos",
+    "price": 120,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Pico pixelado estilo Minecraft impreso en 3D en azul, café y beige.\n\nUna pieza de decoración para gamers, perfecta para tu setup, tu cuarto o como regalo para fans de Minecraft.",
+    "size": "15 cm",
+    "images": [
+      "./assets/img/productos/pico-pixelado-1.webp"
+    ],
+    "slug": "pico-pixelado-minecraft",
+    "metaTitle": "Pico pixelado estilo Minecraft en 3D | IMPAL3D",
+    "metaDescription": "Pico pixelado estilo Minecraft impreso en 3D en azul turquesa y café. Una pieza de decoración para gamers. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Pico pixelado estilo Minecraft en azul turquesa y café, impreso en 3D"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Pokébola Decorativa",
+    "collections": [
+      "destacados"
+    ],
+    "category": "Decoración",
+    "theme": "Videojuegos",
+    "price": 180,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Pokébola decorativa en rojo y blanco con botón central, impresa en 3D.\n\nUna pieza llamativa para fans de Pokémon: luce increíble en tu estante, tu escritorio o tu colección.",
+    "size": "12 cm",
+    "images": [
+      "./assets/img/productos/pokebola-1.webp"
+    ],
+    "slug": "pokebola-decorativa",
+    "metaTitle": "Pokébola decorativa impresa en 3D | IMPAL3D",
+    "metaDescription": "Pokébola decorativa impresa en 3D en rojo y blanco con botón central. Una pieza llamativa para fans de Pokémon. Consíguela en IMPAL3D.",
+    "imageAlts": [
+      "Pokébola decorativa roja y blanca impresa en 3D con botón central"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Discos Eeveelutions",
+    "collections": [],
+    "category": "Decoración",
+    "theme": "Videojuegos",
+    "price": 200,
+    "rating": 0.0,
+    "reviewCount": 0,
+    "isNew": true,
+    "description": "Set de nueve discos decorativos con relieve de Eevee y sus ocho evoluciones, impresos en 3D, cada uno en un color distinto.\n\nUna colección para fans de Pokémon: exhíbelos sobre tu escritorio o en tu vitrina y arma el set completo.",
+    "size": "8 cm",
+    "images": [
+      "./assets/img/productos/posavasos-eevee-1.webp"
+    ],
+    "slug": "discos-eeveelutions-pokemon",
+    "metaTitle": "Discos de Eevee y evoluciones en 3D | IMPAL3D",
+    "metaDescription": "Set de nueve discos decorativos de Eevee y sus ocho evoluciones, impresos en 3D, cada uno en un color distinto. Consíguelo en IMPAL3D.",
+    "imageAlts": [
+      "Nueve discos decorativos de Eevee y sus ocho evoluciones, impresos en 3D en distintos colores"
+    ]
+  }
 ]

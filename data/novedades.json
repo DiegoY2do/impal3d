@@ -1,0 +1,495 @@
+[
+    {
+        "id": 1,
+        "slug": "como-elegir-el-filamento-ideal",
+        "url": "articulo.html?slug=como-elegir-el-filamento-ideal",
+        "category": "Guías",
+        "title": "Cómo elegir el filamento ideal para tu proyecto",
+        "excerpt": "PLA, PETG o TPU: qué material te conviene según el uso y el acabado que buscas.",
+        "image": "./assets/img/blog/filamento.webp",
+        "imageAlt": "Carretes de filamento de impresión 3D de varios colores",
+        "readingTime": 4,
+        "publishedAt": "2026-12-02",
+        "content": [
+            {
+                "type": "paragraph",
+                "text": "El filamento es el material con el que se imprime una pieza en 3D. Elegir uno u otro cambia cómo se ve, cuánto aguanta y para qué sirve. Ningún material es el mejor en todo: cada uno gana en algo distinto."
+            },
+            {
+                "type": "paragraph",
+                "text": "Aquí comparamos los tres que más se usan, PLA, PETG y TPU, para que sepas cuál le conviene a tu pieza antes de pedirla."
+            },
+            {
+                "type": "heading",
+                "text": "Empieza por el uso de la pieza"
+            },
+            {
+                "type": "paragraph",
+                "text": "Antes de pensar en el material, responde tres preguntas:"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**¿Dónde va a estar?** No es lo mismo una repisa dentro de casa que el tablero de un carro al sol o una maceta con agua.",
+                    "**¿Qué le va a pasar?** Una pieza que se toca, se golpea o se dobla necesita más que una que solo se mira.",
+                    "**¿Cómo quieres que se vea?** Hay materiales que muestran mejor el detalle fino y otros que dan un acabado más suave o más brillante."
+                ]
+            },
+            {
+                "type": "paragraph",
+                "text": "Con esas respuestas, casi siempre la elección se resuelve sola."
+            },
+            {
+                "type": "heading",
+                "text": "PLA: detalle y color"
+            },
+            {
+                "type": "paragraph",
+                "text": "Es el material más común y el punto de partida para la mayoría de las piezas. Se imprime con facilidad, reproduce muy bien el detalle y viene en una gama amplia de colores."
+            },
+            {
+                "type": "paragraph",
+                "text": "Es rígido, así que conserva bien la forma, pero se quiebra si lo golpeas o lo fuerzas, y empieza a ablandarse alrededor de los 60 °C. Por eso no conviene dejar una pieza de PLA en un carro cerrado al sol."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "figuras de colección, decoración, maquetas y piezas que se quedan en interiores."
+            },
+            {
+                "type": "heading",
+                "text": "PETG: resistencia para el uso diario"
+            },
+            {
+                "type": "paragraph",
+                "text": "El PETG es más tenaz que el PLA: se dobla un poco antes de romperse y soporta mejor los golpes. También aguanta más el calor, hasta cerca de los 70 °C, y la humedad, así que funciona bien en piezas que se mojan o que se usan todos los días."
+            },
+            {
+                "type": "paragraph",
+                "text": "Su acabado es un poco más brillante y los detalles muy finos suelen salir con menos definición que en PLA."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "macetas, organizadores, soportes y piezas funcionales que se manipulan seguido."
+            },
+            {
+                "type": "heading",
+                "text": "TPU: cuando la pieza tiene que doblarse"
+            },
+            {
+                "type": "paragraph",
+                "text": "El TPU es un material flexible, parecido al hule. Se estira, regresa a su forma y absorbe golpes y roces sin romperse."
+            },
+            {
+                "type": "paragraph",
+                "text": "A cambio, no sirve para piezas que deben mantenerse rígidas y los detalles pequeños salen con menos definición."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "fundas, topes, agarres, sellos y llaveros flexibles."
+            },
+            {
+                "type": "heading",
+                "text": "Comparativa rápida"
+            },
+            {
+                "type": "table",
+                "caption": "Comparativa de PLA, PETG y TPU",
+                "headers": [
+                    "Material",
+                    "Rigidez",
+                    "Resistencia a golpes",
+                    "Calor",
+                    "Detalle fino"
+                ],
+                "rows": [
+                    [
+                        "PLA",
+                        "Alta",
+                        "Baja",
+                        "Bajo",
+                        "Muy bueno"
+                    ],
+                    [
+                        "PETG",
+                        "Media",
+                        "Alta",
+                        "Medio",
+                        "Bueno"
+                    ],
+                    [
+                        "TPU",
+                        "Baja, flexible",
+                        "Muy alta",
+                        "Medio",
+                        "Limitado"
+                    ]
+                ]
+            },
+            {
+                "type": "callout",
+                "title": "Un truco para decidir",
+                "text": "Si dudas entre dos materiales, piensa en lo peor que le va a pasar a la pieza (un golpe, el sol o el agua) y elige el que mejor lo resiste."
+            },
+            {
+                "type": "paragraph",
+                "text": "Existen otros materiales, como el ABS o el nylon, pensados para piezas técnicas o con mucho esfuerzo. Para decoración, figuras, regalos y piezas de uso diario, PLA, PETG y TPU cubren casi todo."
+            },
+            {
+                "type": "heading",
+                "text": "Color y acabado"
+            },
+            {
+                "type": "paragraph",
+                "text": "El material también influye en cómo se ve el color: un mismo tono puede verse distinto en PLA, PETG o TPU, y cambia con la luz y con la pantalla desde la que lo mires."
+            },
+            {
+                "type": "paragraph",
+                "text": "Además, toda pieza impresa en 3D muestra líneas de capa. Son parte del proceso y se notan más o menos según el material, el tamaño de la pieza y su acabado. Puedes ver cómo quedan en piezas terminadas dentro del [catálogo](productos.html)."
+            },
+            {
+                "type": "heading",
+                "text": "Cuidados y límites"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**PLA:** evita el sol directo, los carros cerrados y las fuentes de calor. Límpialo con un paño húmedo.",
+                    "**PETG:** tolera mejor el agua y el calor moderado. Un paño húmedo basta para limpiarlo.",
+                    "**TPU:** aunque es flexible, evita estirarlo de más y mantenlo lejos de fuentes de calor."
+                ]
+            },
+            {
+                "type": "paragraph",
+                "text": "Las piezas impresas en 3D son de decoración y colección: no están pensadas para tener contacto con alimentos, y algunas tienen partes pequeñas que deben mantenerse fuera del alcance de menores sin supervisión."
+            },
+            {
+                "type": "heading",
+                "text": "Entonces, ¿cuál elijo?"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**PLA** si la pieza se va a quedar en interiores y lo que importa es el detalle y el color.",
+                    "**PETG** si se va a usar a diario, puede mojarse o va a recibir algo de calor.",
+                    "**TPU** si tiene que doblarse o absorber golpes."
+                ]
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "slug": "5-ideas-de-regalos-personalizados-en-3d",
+        "url": "articulo.html?slug=5-ideas-de-regalos-personalizados-en-3d",
+        "category": "Ideas",
+        "title": "5 ideas de regalos personalizados en 3D",
+        "excerpt": "Llaveros, figuras y detalles únicos que sorprenden en cualquier ocasión.",
+        "image": "./assets/img/blog/regalos.webp",
+        "imageAlt": "Llaveros impresos en 3D de color naranja",
+        "readingTime": 5,
+        "publishedAt": "2026-12-02",
+        "content": [
+            {
+                "type": "paragraph",
+                "text": "Un regalo personalizado tiene algo que uno genérico no: demuestra que pensaste en esa persona. Con la impresión 3D es más fácil lograrlo, porque una pieza puede llevar un nombre, los colores favoritos de alguien o una forma pensada solo para quien la recibe."
+            },
+            {
+                "type": "paragraph",
+                "text": "Estas cinco ideas parten de piezas del [catálogo](productos.html) y de lo que se puede pedir a medida. Para cada una te decimos a quién le queda bien y qué puedes personalizar."
+            },
+            {
+                "type": "paragraph",
+                "text": "Antes de elegir, piensa en tres cosas:"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**¿Qué le gusta?** Los animales, la fantasía, las plantas, una profesión o un equipo. Un regalo que habla de sus gustos se siente hecho para esa persona.",
+                    "**¿Dónde lo va a poner?** No es lo mismo algo para las llaves que una figura para el escritorio o una pieza para decorar la casa.",
+                    "**¿Para cuándo lo necesitas?** Si es para una fecha concreta, pídelo con anticipación. El tiempo depende de si la pieza está lista o se fabrica bajo pedido y, en las personalizadas, del tamaño, el material y el trabajo de diseño o acabado."
+                ]
+            },
+            {
+                "type": "heading",
+                "text": "1. Un llavero con su nombre"
+            },
+            {
+                "type": "paragraph",
+                "text": "Es un regalo fácil de llevar y de repartir: cabe en el bolsillo, se usa todos los días y puede llevar el nombre de quien lo recibe. El llavero de graduación del catálogo, por ejemplo, se pide con el nombre de cada graduado, así que puedes regalar uno distinto a cada persona."
+            },
+            {
+                "type": "paragraph",
+                "text": "Si buscas otro tema, hay llaveros pensados para una profesión, como el del estetoscopio para el personal de salud. Y si tienes otra idea en mente, cuéntanosla y revisamos si se puede fabricar."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "graduaciones, cumpleaños y detalles para compañeros o amigos."
+            },
+            {
+                "type": "heading",
+                "text": "2. Una figura articulada en sus colores"
+            },
+            {
+                "type": "paragraph",
+                "text": "Las figuras articuladas se mueven: los tentáculos de un pulpo o el cuerpo de un dragón se acomodan en distintas poses. Son un regalo divertido para quienes aman los animales o la fantasía, y se quedan en el escritorio o en la repisa como compañía."
+            },
+            {
+                "type": "paragraph",
+                "text": "Algunas piezas se ofrecen en varios colores. En la ficha de cada una verás cuáles hay, así que puedes elegir la combinación que más le guste a quien lo recibe."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "quienes aman los animales o la fantasía, escritorios, repisas y colecciones."
+            },
+            {
+                "type": "heading",
+                "text": "3. Un detalle romántico que no se marchita"
+            },
+            {
+                "type": "paragraph",
+                "text": "Una rosa de punto en su maceta o un osito que abraza un corazón son detalles románticos que, a diferencia de las flores, no se marchitan: se quedan en el escritorio o en la repisa mucho después de la fecha."
+            },
+            {
+                "type": "paragraph",
+                "text": "Si imaginas otro color o tamaño, escríbenos y revisamos las posibilidades de fabricación."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "San Valentín, aniversarios, cumpleaños y el Día de las Madres."
+            },
+            {
+                "type": "heading",
+                "text": "4. Una pieza de decoración para su espacio"
+            },
+            {
+                "type": "paragraph",
+                "text": "Para quien estrena casa, arma su escritorio o ama las plantas, un objeto decorativo es un regalo que se ve todos los días. Una maceta de diseño ondulado, por ejemplo, sirve para suculentas, cactus y otras plantas pequeñas, o para organizar lápices en el escritorio."
+            },
+            {
+                "type": "paragraph",
+                "text": "Piensa en dónde va a vivir la pieza: el color y el tamaño importan tanto como la forma. Si necesitas ayuda para elegir, escríbenos y te orientamos."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "casas nuevas, escritorios, cumpleaños y quienes disfrutan las plantas."
+            },
+            {
+                "type": "heading",
+                "text": "5. Una pieza hecha a tu medida"
+            },
+            {
+                "type": "paragraph",
+                "text": "Es la opción más personal: una pieza que no está en el catálogo y se fabrica a partir de tu idea. Puede ser un diseño o una referencia que ya tengas, o hasta una miniatura con el rostro de la persona a quien se la vas a regalar."
+            },
+            {
+                "type": "paragraph",
+                "text": "Cuéntanos qué tienes en mente por WhatsApp o desde la [página de contacto](contacto.html) y revisamos si se puede fabricar. El precio y el tiempo dependen del tamaño, el material y el trabajo de diseño o acabado que requiera, y te damos una cotización. Las condiciones están en los [Términos y condiciones](terminos.html#personalizadas)."
+            },
+            {
+                "type": "note",
+                "label": "Ideal para:",
+                "text": "aniversarios, cumpleaños importantes y cualquier ocasión en la que quieras regalar algo único."
+            },
+            {
+                "type": "heading",
+                "text": "Cómo personalizar tu regalo"
+            },
+            {
+                "type": "paragraph",
+                "text": "Para que la pieza salga como la imaginas, ten a la mano estos datos antes de escribirnos:"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**El nombre o texto exacto.** Escríbelo tal como debe aparecer y revisa la ortografía antes de enviarlo: es el dato más difícil de cambiar una vez impresa la pieza.",
+                    "**Los colores que prefieres.** En las piezas del catálogo, elige entre los que aparecen en la ficha; en las piezas a medida, cuéntanos tus favoritos.",
+                    "**El tamaño aproximado** que imaginas.",
+                    "**Una referencia.** Una foto, un dibujo o el diseño que tengas ayudan más que una descripción larga.",
+                    "**La fecha en que lo necesitas**, si es para una ocasión concreta."
+                ]
+            },
+            {
+                "type": "heading",
+                "text": "Antes de regalar"
+            },
+            {
+                "type": "paragraph",
+                "text": "Las piezas impresas en 3D son de decoración y colección: no están pensadas para tener contacto con alimentos, y algunas tienen partes pequeñas que deben mantenerse fuera del alcance de menores sin supervisión. Si el regalo es para un niño, revisa la ficha de la pieza o pregúntanos antes de pedirla."
+            },
+            {
+                "type": "paragraph",
+                "text": "También ten en cuenta que el color cambia según la luz y la pantalla desde la que lo mires, así que el tono real puede variar un poco frente a la foto. Si dudas entre materiales, lee [Cómo elegir el filamento ideal para tu proyecto](articulo.html?slug=como-elegir-el-filamento-ideal)."
+            },
+            {
+                "type": "heading",
+                "text": "Resumen rápido"
+            },
+            {
+                "type": "paragraph",
+                "text": "Si todavía dudas, esta guía te ayuda a decidir según la persona:"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**Si se gradúa o celebra un logro:** un llavero con su nombre.",
+                    "**Si ama los animales o la fantasía:** una figura articulada en sus colores.",
+                    "**Si es tu pareja:** un detalle romántico que no se marchita.",
+                    "**Si está armando su casa o su escritorio:** una pieza de decoración.",
+                    "**Si merece algo único:** una pieza hecha a tu medida."
+                ]
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "slug": "detras-de-la-capa-como-cuidamos-cada-acabado",
+        "url": "articulo.html?slug=detras-de-la-capa-como-cuidamos-cada-acabado",
+        "category": "Taller",
+        "title": "Detrás de la capa: cómo cuidamos cada acabado",
+        "excerpt": "Un vistazo al proceso de revisión que sigue cada pieza antes de salir.",
+        "image": "./assets/img/blog/acabados.webp",
+        "imageAlt": "Impresora 3D fabricando piezas de color verde",
+        "readingTime": 4,
+        "publishedAt": "2026-12-02",
+        "content": [
+            {
+                "type": "paragraph",
+                "text": "Una pieza impresa en 3D no sale lista de la impresora. Antes de llegar a ti pasa por cuatro pasos: diseño, impresión, acabado y revisión."
+            },
+            {
+                "type": "paragraph",
+                "text": "Aquí te contamos qué significa cada uno y por qué importa, para que sepas qué hay detrás de una pieza bien terminada."
+            },
+            {
+                "type": "heading",
+                "text": "1. Diseño: que el modelo se pueda imprimir"
+            },
+            {
+                "type": "paragraph",
+                "text": "Todo empieza con el modelo digital. Antes de imprimirlo se revisa que sea imprimible y que se vea bien."
+            },
+            {
+                "type": "paragraph",
+                "text": "Que un modelo sea imprimible significa, por ejemplo, que sus paredes tienen el grosor suficiente para no romperse, que las partes que quedan en el aire se pueden sostener y que sus detalles se pueden reproducir al tamaño elegido. Un detalle que se ve perfecto en pantalla puede perderse o quedar frágil si la pieza es muy pequeña."
+            },
+            {
+                "type": "paragraph",
+                "text": "En las piezas personalizadas, este paso también incluye evaluar tu propuesta: si se puede fabricar y qué características necesita la pieza."
+            },
+            {
+                "type": "heading",
+                "text": "2. Impresión: la altura de cada capa"
+            },
+            {
+                "type": "paragraph",
+                "text": "Una impresora 3D construye cada pieza apilando capas muy delgadas, y la altura de esas capas cambia el resultado:"
+            },
+            {
+                "type": "table",
+                "caption": "Altura de capa: detalle y tiempo (valores orientativos)",
+                "headers": [
+                    "Altura de capa",
+                    "Superficie y detalle",
+                    "Tiempo de impresión"
+                ],
+                "rows": [
+                    [
+                        "Fina (0.1 mm aprox.)",
+                        "Más suave y detallada",
+                        "Más largo"
+                    ],
+                    [
+                        "Media (0.2 mm aprox.)",
+                        "Detalle equilibrado",
+                        "Medio"
+                    ],
+                    [
+                        "Gruesa (0.3 mm aprox.)",
+                        "Capas más visibles",
+                        "Más corto"
+                    ]
+                ]
+            },
+            {
+                "type": "paragraph",
+                "text": "No hay una altura que sirva para todo: una miniatura con detalle pide capas finas, y una pieza grande y sencilla no gana nada con tardar el doble. Por eso la altura de capa se elige según cada pieza."
+            },
+            {
+                "type": "paragraph",
+                "text": "El material también influye en el acabado. En [Cómo elegir el filamento ideal para tu proyecto](articulo.html?slug=como-elegir-el-filamento-ideal) comparamos los más comunes."
+            },
+            {
+                "type": "heading",
+                "text": "3. Acabado: soportes, lija y detalles a mano"
+            },
+            {
+                "type": "paragraph",
+                "text": "Cuando la impresora termina, la pieza todavía no está lista. Muchas necesitan **soportes**: estructuras temporales que se imprimen junto a la pieza para sostener las partes que quedan en el aire, como un brazo extendido o una cola."
+            },
+            {
+                "type": "paragraph",
+                "text": "El acabado se hace a mano y tiene tres tareas:"
+            },
+            {
+                "type": "list",
+                "ordered": true,
+                "items": [
+                    "**Retirar los soportes** con cuidado, para no dañar la pieza.",
+                    "**Lijar** las zonas donde estuvieron los soportes y las marcas más visibles, para que la superficie se sienta más suave.",
+                    "**Corregir los detalles a mano**, como pequeñas rebabas o hilos finos de material, hasta que la pieza se vea como debe."
+                ]
+            },
+            {
+                "type": "paragraph",
+                "text": "Es un trabajo manual, así que forma parte del tiempo de fabricación de cada pieza."
+            },
+            {
+                "type": "heading",
+                "text": "4. Revisión: antes de empacar"
+            },
+            {
+                "type": "paragraph",
+                "text": "El último paso ocurre con la pieza ya terminada: se revisa antes de empacarla, para que llegue como la pediste."
+            },
+            {
+                "type": "paragraph",
+                "text": "Revisar es comparar lo que se hizo con lo que se pidió: el modelo, el color, el tamaño y los accesorios que elegiste. Si tu pedido llega dañado, escríbenos por WhatsApp con fotografías de la pieza y del empaque para que podamos revisar tu caso. Los pasos están en los [Términos y condiciones](terminos.html#devoluciones)."
+            },
+            {
+                "type": "heading",
+                "text": "Qué esperar de una pieza impresa en 3D"
+            },
+            {
+                "type": "paragraph",
+                "text": "Una pieza impresa en 3D tiene su propio carácter. Conviene saberlo antes de pedirla:"
+            },
+            {
+                "type": "list",
+                "items": [
+                    "**Líneas de capa.** Se notan más o menos según el material, el tamaño y el acabado. Lijar y corregir las suaviza, pero no desaparecen del todo: son parte de cómo se fabrica.",
+                    "**Color.** Puede verse distinto a la foto, según la luz y la pantalla desde la que la mires.",
+                    "**Uso.** Son piezas de decoración y colección: no están pensadas para tener contacto con alimentos, y algunas tienen partes pequeñas que deben mantenerse fuera del alcance de menores sin supervisión."
+                ]
+            },
+            {
+                "type": "callout",
+                "title": "¿La vas a usar en exteriores o con carga?",
+                "text": "Avísanos antes de pedirla y te recomendamos la mejor opción de material."
+            },
+            {
+                "type": "heading",
+                "text": "Lo que nos importa"
+            },
+            {
+                "type": "paragraph",
+                "text": "Cuidar el acabado es parte de cómo trabajamos: con precisión, atención al detalle y honestidad con los tiempos. Para ver el resultado, mira las piezas terminadas en el [catálogo](productos.html) o empieza por las [5 ideas de regalos personalizados en 3D](articulo.html?slug=5-ideas-de-regalos-personalizados-en-3d)."
+            }
+        ]
+    }
+]

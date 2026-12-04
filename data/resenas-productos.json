@@ -1,0 +1,1869 @@
+{
+  "1": {
+    "average": 4.9,
+    "total": 212,
+    "distribution": {
+      "5": 195,
+      "4": 14,
+      "3": 2,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 101,
+        "productId": 1,
+        "author": "Valeria Hernández",
+        "rating": 4,
+        "title": "Muy bonito, empaque mejorable",
+        "comment": "La figura de Coraline me encantó; solo añadiría un poco más de protección en la caja para el envío.",
+        "date": "2025-09-29",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 102,
+        "productId": 1,
+        "author": "Ricardo Salazar",
+        "rating": 5,
+        "title": "Calidad de impresión impecable",
+        "comment": "Las líneas de capa apenas se perciben y el impermeable amarillo con las botas quedó muy bien definido.",
+        "date": "2025-09-21",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 103,
+        "productId": 1,
+        "author": "Daniela Ortega",
+        "rating": 5,
+        "title": "Superó mis expectativas",
+        "comment": "Para sus 5 cm tiene un nivel de detalle excelente en los ojos de botón y el cabello azul.",
+        "date": "2025-09-12",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 104,
+        "productId": 1,
+        "author": "Sofía Montalvo",
+        "rating": 5,
+        "title": "Un detalle increíble para fans de Coraline",
+        "comment": "Luce muy bien en mi escritorio junto a otras piezas de stop motion. Gran acabado en general.",
+        "date": "2025-10-18",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 105,
+        "productId": 1,
+        "author": "Mateo Espinoza",
+        "rating": 5,
+        "title": "Articulación firme y buen acabado",
+        "comment": "Las articulaciones se mueven con firmeza sin sentirse flojas. Una pieza muy entretenida de exhibir.",
+        "date": "2025-10-24",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "2": {
+    "average": 4.8,
+    "total": 174,
+    "distribution": {
+      "5": 145,
+      "4": 24,
+      "3": 4,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 201,
+        "productId": 2,
+        "author": "Emiliano Reyes",
+        "rating": 5,
+        "title": "Se ve increíble en mi repisa",
+        "comment": "El acabado de Oogie Boogie en persona destaca bastante y los detalles en negro están bien logrados.",
+        "date": "2025-10-15",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 202,
+        "productId": 2,
+        "author": "Fernanda Cruz",
+        "rating": 5,
+        "title": "Muy fiel al personaje",
+        "comment": "El tamaño compacto es ideal para repisas pequeñas y el tono verde resalta sin verse opaco.",
+        "date": "2025-09-14",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 203,
+        "productId": 2,
+        "author": "Mauricio Delgado",
+        "rating": 4,
+        "title": "Buena figura para coleccionar",
+        "comment": "La impresión está bien cuidada; el envío tardó un par de días más de lo previsto, pero la pieza vale la pena.",
+        "date": "2025-09-03",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 204,
+        "productId": 2,
+        "author": "Andrea Pineda",
+        "rating": 5,
+        "title": "El verde llama muchísimo la atención",
+        "comment": "Combina perfecto tanto en decoración de Halloween como en adornos de temporada navideña.",
+        "date": "2025-10-20",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 205,
+        "productId": 2,
+        "author": "Diego Castellanos",
+        "rating": 5,
+        "title": "Clásico imperdible de la película",
+        "comment": "Lo pedí como regalo para alguien fan de El extraño mundo de Jack y le gustó mucho el detalle.",
+        "date": "2025-10-29",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "3": {
+    "average": 4.7,
+    "total": 305,
+    "distribution": {
+      "5": 234,
+      "4": 56,
+      "3": 11,
+      "2": 3,
+      "1": 1
+    },
+    "reviews": [
+      {
+        "id": 301,
+        "productId": 3,
+        "author": "Ximena Vargas",
+        "rating": 5,
+        "title": "Destaca mucho en la colección",
+        "comment": "La figura de Sam se ve genial en mi repisa y conserva muy bien los rasgos del personaje.",
+        "date": "2025-10-12",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 302,
+        "productId": 3,
+        "author": "Andrés Montes",
+        "rating": 5,
+        "title": "Justo como en las fotos",
+        "comment": "Es ligero pero se siente firme al sostenerlo; buena opción para regalar a fans del terror.",
+        "date": "2025-10-08",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 303,
+        "productId": 3,
+        "author": "Paola Guzmán",
+        "rating": 4,
+        "title": "Bonita figura, empaque sencillo",
+        "comment": "La pieza llegó intacta, aunque un poco más de espuma o papel burbuja daría mayor tranquilidad.",
+        "date": "2025-09-27",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 304,
+        "productId": 3,
+        "author": "Luis Fernando Ochoa",
+        "rating": 5,
+        "title": "La máscara de costal quedó genial",
+        "comment": "El overol naranja y la bolsa de dulces están muy bien resueltos pese a su tamaño compacto.",
+        "date": "2025-10-19",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 305,
+        "productId": 3,
+        "author": "Mariana Cortés",
+        "rating": 4,
+        "title": "Muy simpático y bien impreso",
+        "comment": "Buen detalle decorativo para octubre y el resto del año; las articulaciones responden bien.",
+        "date": "2025-10-27",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "4": {
+    "average": 5.0,
+    "total": 143,
+    "distribution": {
+      "5": 142,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 401,
+        "productId": 4,
+        "author": "Sebastián Rivera",
+        "rating": 4,
+        "title": "Muy bonito, empaque mejorable",
+        "comment": "La figura de Tiffany está muy bien lograda; solo le agregaría un poco más de acolchado a la caja.",
+        "date": "2025-09-29",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 402,
+        "productId": 4,
+        "author": "Camila Aguilar",
+        "rating": 5,
+        "title": "Detalles muy definidos",
+        "comment": "El acabado es limpio y los contrastes entre el cabello rubio, la chamarra negra y el vestido se ven muy bien.",
+        "date": "2025-09-20",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 403,
+        "productId": 4,
+        "author": "Jorge Luna",
+        "rating": 5,
+        "title": "Gran presencia en vitrina",
+        "comment": "El tamaño es compacto pero el rostro y la pose capturan muy bien la personalidad del personaje.",
+        "date": "2025-09-11",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 404,
+        "productId": 4,
+        "author": "Paulina Medina",
+        "rating": 5,
+        "title": "El contraste de la chamarra y el vestido luce increíble",
+        "comment": "Es una pieza muy llamativa para quienes coleccionan figuras de terror clásico.",
+        "date": "2025-10-14",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 405,
+        "productId": 4,
+        "author": "Alejandro Ríos",
+        "rating": 5,
+        "title": "Excelente relación calidad-precio",
+        "comment": "Con la promoción resultó aún más atractiva; el nivel de detalle en una figura de 5 cm sorprende.",
+        "date": "2025-10-22",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "5": {
+    "average": 4.6,
+    "total": 98,
+    "distribution": {
+      "5": 66,
+      "4": 26,
+      "3": 5,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 501,
+        "productId": 5,
+        "author": "Regina Fuentes",
+        "rating": 5,
+        "title": "Se ve muy bien en el escritorio",
+        "comment": "Ghostface tiene un acabado limpio y la figura llegó en excelente estado.",
+        "date": "2025-10-13",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 502,
+        "productId": 5,
+        "author": "Héctor Beltrán",
+        "rating": 5,
+        "title": "Buena proporción y detalle",
+        "comment": "La máscara y la túnica se distinguen con claridad; cumple muy bien como pieza de colección.",
+        "date": "2025-09-10",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 503,
+        "productId": 5,
+        "author": "Natalia Ibarra",
+        "rating": 4,
+        "title": "Muy buena pieza",
+        "comment": "Se nota el cuidado en el acabado. Tardó un poco más de lo esperado, pero valió la pena.",
+        "date": "2025-09-03",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 504,
+        "productId": 5,
+        "author": "Kevin Juárez",
+        "rating": 5,
+        "title": "La máscara es inconfundible",
+        "comment": "El negro de la túnica y el blanco de la máscara hacen un contraste muy chido en el setup.",
+        "date": "2025-10-17",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 505,
+        "productId": 5,
+        "author": "Brenda Salgado",
+        "rating": 4,
+        "title": "Bonito coleccionable de slasher",
+        "comment": "Queda muy bien junto a otras figuras de terror; es ligera y fácil de acomodar en cualquier espacio.",
+        "date": "2025-10-26",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "6": {
+    "average": 4.8,
+    "total": 261,
+    "distribution": {
+      "5": 222,
+      "4": 30,
+      "3": 6,
+      "2": 2,
+      "1": 1
+    },
+    "reviews": [
+      {
+        "id": 601,
+        "productId": 6,
+        "author": "Iván Cabrera",
+        "rating": 5,
+        "title": "Llama la atención en la repisa",
+        "comment": "Pennywise quedó muy bien definido en el rostro y el traje; llegó sin defectos.",
+        "date": "2025-10-11",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 602,
+        "productId": 6,
+        "author": "Mariana Peña",
+        "rating": 5,
+        "title": "Tal como en las imágenes",
+        "comment": "Tiene buen peso y estabilidad para exhibirse; es un regalo acertado para fans de It.",
+        "date": "2025-10-06",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 603,
+        "productId": 6,
+        "author": "Rodrigo Escobar",
+        "rating": 4,
+        "title": "Buena figura, empaque mejorable",
+        "comment": "La pieza es excelente; solo le pondría un poco más de relleno a la caja para mayor seguridad.",
+        "date": "2025-09-25",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 604,
+        "productId": 6,
+        "author": "Estefanía Lara",
+        "rating": 5,
+        "title": "El globo rojo le da un toque único",
+        "comment": "Los detalles del traje amarillo y las botas están muy bien trabajados en una escala pequeña.",
+        "date": "2025-10-21",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 605,
+        "productId": 6,
+        "author": "Óscar Trejo",
+        "rating": 5,
+        "title": "Gran figura para fans de It",
+        "comment": "Llegó en buen estado y permite variar ligeramente la pose en el librero.",
+        "date": "2025-10-28",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "7": {
+    "average": 4.9,
+    "total": 187,
+    "distribution": {
+      "5": 170,
+      "4": 15,
+      "3": 2,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 701,
+        "productId": 7,
+        "author": "Jimena Castillo",
+        "rating": 4,
+        "title": "Muy buena figura, empaque mejorable",
+        "comment": "Michael Myers está muy bien impreso; solo añadiría algo más de protección dentro del empaque.",
+        "date": "2025-09-28",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 702,
+        "productId": 7,
+        "author": "Alan Mendoza",
+        "rating": 5,
+        "title": "Acabado muy limpio",
+        "comment": "Las capas apenas se notan y los tonos del overol azul y la máscara están bien definidos.",
+        "date": "2025-09-19",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 703,
+        "productId": 7,
+        "author": "Renata Solís",
+        "rating": 5,
+        "title": "Excelente detalle para su tamaño",
+        "comment": "Aunque mide 5 cm, conserva muy bien la silueta y los detalles del personaje.",
+        "date": "2025-09-09",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 704,
+        "productId": 7,
+        "author": "Christian Gallegos",
+        "rating": 5,
+        "title": "Fiel al personaje clásico",
+        "comment": "La máscara blanca y el cabello castaño quedaron muy bien logrados; se siente firme.",
+        "date": "2025-10-16",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 705,
+        "productId": 7,
+        "author": "Montserrat Nava",
+        "rating": 5,
+        "title": "De mis favoritos de la colección",
+        "comment": "Ideal para completar una repisa de cine de terror clásico; el acabado me gustó mucho.",
+        "date": "2025-10-25",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "8": {
+    "average": 4.5,
+    "total": 64,
+    "distribution": {
+      "5": 38,
+      "4": 21,
+      "3": 4,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 801,
+        "productId": 8,
+        "author": "Gael Navarro",
+        "rating": 5,
+        "title": "Se ve increíble en mi librero",
+        "comment": "El Dr. Peste tiene un diseño muy llamativo y llegó sin ningún daño.",
+        "date": "2025-10-14",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 802,
+        "productId": 8,
+        "author": "Lucía Barrera",
+        "rating": 5,
+        "title": "Muy buena presencia decorativa",
+        "comment": "El sombrero, el abrigo y los pequeños detalles le dan mucha personalidad en el escritorio.",
+        "date": "2025-09-08",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 803,
+        "productId": 8,
+        "author": "Emilio Contreras",
+        "rating": 4,
+        "title": "Buen trabajo en el acabado",
+        "comment": "Se nota la dedicación en la pieza; demoró un poco más de lo estimado, pero quedó muy bien.",
+        "date": "2025-09-02",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 804,
+        "productId": 8,
+        "author": "Diana Camargo",
+        "rating": 5,
+        "title": "Estilo oscuro muy elegante",
+        "comment": "La máscara de pico y el maletín le dan un aire histórico diferente a otras figuras.",
+        "date": "2025-10-18",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 805,
+        "productId": 8,
+        "author": "Eduardo Téllez",
+        "rating": 4,
+        "title": "Buen adorno de escritorio",
+        "comment": "Una opción distinta para decorar oficina o estudio, con buena combinación de café y negro.",
+        "date": "2025-10-27",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "9": {
+    "average": 4.7,
+    "total": 129,
+    "distribution": {
+      "5": 97,
+      "4": 26,
+      "3": 5,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 901,
+        "productId": 9,
+        "author": "Karla Domínguez",
+        "rating": 5,
+        "title": "Destaca mucho en la repisa",
+        "comment": "Freddy Krueger tiene muy buenos detalles en el rostro y llegó en perfectas condiciones.",
+        "date": "2025-10-11",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 902,
+        "productId": 9,
+        "author": "Tomás Villanueva",
+        "rating": 5,
+        "title": "Muy bien logrado",
+        "comment": "La figura es ligera y resistente; buena pieza para fans de Pesadilla en la calle del Infierno.",
+        "date": "2025-10-05",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 903,
+        "productId": 9,
+        "author": "Itzel Ramos",
+        "rating": 4,
+        "title": "Bonita figura, empaque mejorable",
+        "comment": "La pieza cumple muy bien; solo añadiría un poco más de relleno en la caja para protegerla mejor.",
+        "date": "2025-09-24",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 904,
+        "productId": 9,
+        "author": "Guillermo Alarcón",
+        "rating": 5,
+        "title": "El suéter a rayas y el sombrero lucen genial",
+        "comment": "Los colores están bien definidos y el tamaño queda perfecto junto a otras figuras.",
+        "date": "2025-10-19",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 905,
+        "productId": 9,
+        "author": "Fabiola Serrato",
+        "rating": 5,
+        "title": "Muy buen detalle para fans del cine de terror",
+        "comment": "Llegó a tiempo y en muy buen estado; sin duda consideraría pedir otra figura de la línea.",
+        "date": "2025-10-29",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "10": {
+    "average": 4.9,
+    "total": 233,
+    "distribution": {
+      "5": 215,
+      "4": 14,
+      "3": 3,
+      "2": 1,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1001,
+        "productId": 10,
+        "author": "Bruno Paredes",
+        "rating": 4,
+        "title": "Buena pieza, empaque mejorable",
+        "comment": "El acabado es muy bueno; solo pondría algo más de protección en la caja durante el traslado.",
+        "date": "2025-09-26",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1002,
+        "productId": 10,
+        "author": "Abril Santana",
+        "rating": 5,
+        "title": "Calidad de impresión muy cuidada",
+        "comment": "Los detalles están bien definidos y llegó muy bien presentada.",
+        "date": "2025-09-18",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1003,
+        "productId": 10,
+        "author": "Leonardo Cisneros",
+        "rating": 5,
+        "title": "Buen tamaño y acabado",
+        "comment": "Se ve muy bien exhibida y el nivel de detalle es superior al que esperaba.",
+        "date": "2025-09-07",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1004,
+        "productId": 10,
+        "author": "Carolina Robles",
+        "rating": 5,
+        "title": "Excelente acabado en cada detalle",
+        "comment": "La impresión 3D está bien terminada y el producto resulta muy vistoso.",
+        "date": "2025-10-17",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1005,
+        "productId": 10,
+        "author": "Samuel Quiroz",
+        "rating": 5,
+        "title": "Muy recomendado para coleccionar",
+        "comment": "Material firme y limpio; se adapta bien a distintos espacios de exhibición.",
+        "date": "2025-10-25",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "11": {
+    "average": 5.0,
+    "total": 2,
+    "distribution": {
+      "5": 2,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1101,
+        "productId": 11,
+        "author": "Valentina Cordero",
+        "rating": 5,
+        "title": "Gran detalle para la colección",
+        "comment": "La figura tiene un acabado limpio y buen nivel de detalle en la impresión 3D.",
+        "date": "2025-10-20",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1102,
+        "productId": 11,
+        "author": "Sebastián Márquez",
+        "rating": 5,
+        "title": "Muy buen acabado y presentación",
+        "comment": "Llegó en buen estado y luce muy bien para exhibir o regalar.",
+        "date": "2025-10-28",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "12": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1201,
+        "productId": 12,
+        "author": "Elena Saldívar",
+        "rating": 5,
+        "title": "La textura tejida se ve genial",
+        "comment": "Snoopy patinando con su gorro, bufanda y suéter rojo le da un toque navideño muy acogedor a la mesa.",
+        "date": "2025-11-03",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1202,
+        "productId": 12,
+        "author": "Javier Mendoza",
+        "rating": 5,
+        "title": "Muy simpático para regalar",
+        "comment": "Los 8 cm tienen buen tamaño para repisa o árbol y el efecto de punto en la impresión 3D está muy bien logrado.",
+        "date": "2025-11-08",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1203,
+        "productId": 12,
+        "author": "Marisol Herrera",
+        "rating": 5,
+        "title": "Encantador para fans de Snoopy",
+        "comment": "Llegó en perfecto estado y destaca mucho entre los adornos navideños.",
+        "date": "2025-11-12",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "13": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1301,
+        "productId": 13,
+        "author": "Arturo Lechuga",
+        "rating": 5,
+        "title": "Original y muy navideño",
+        "comment": "La espiral en rojo y blanco tipo bastón de caramelo con la estrella roja luce súper bien en el escritorio.",
+        "date": "2025-11-04",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1302,
+        "productId": 13,
+        "author": "Verónica Tovar",
+        "rating": 4,
+        "title": "Buen centro de mesa pequeño",
+        "comment": "Sus 12 cm son ideales para espacios reducidos; el giro en espiral está limpio y llamativo.",
+        "date": "2025-11-09",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1303,
+        "productId": 13,
+        "author": "Ramiro Galván",
+        "rating": 5,
+        "title": "Un adorno distinto para diciembre",
+        "comment": "Se ve muy bien al lado de otras decoraciones y llegó bien protegido.",
+        "date": "2025-11-14",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "14": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1401,
+        "productId": 14,
+        "author": "Claudia Bermúdez",
+        "rating": 5,
+        "title": "El centro calado y la textura lucen mucho",
+        "comment": "Pedí las estrellas en vino, blanco y dorado; colgadas cerca de las luces navideñas se ven preciosas.",
+        "date": "2025-11-05",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1402,
+        "productId": 14,
+        "author": "Omar Calderón",
+        "rating": 5,
+        "title": "Ligeras y muy versátiles",
+        "comment": "Sirven tanto para el árbol como para decorar envolturas de regalo sin pesar de más.",
+        "date": "2025-11-10",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1403,
+        "productId": 14,
+        "author": "Teresa Valdivia",
+        "rating": 5,
+        "title": "Acabado tejido muy bien trabajado",
+        "comment": "A pesar de medir 7 cm tienen un detalle muy fino; muy recomendables para la temporada.",
+        "date": "2025-11-15",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "15": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1501,
+        "productId": 15,
+        "author": "Enrique Zúñiga",
+        "rating": 5,
+        "title": "Muy tierno y bien detallado",
+        "comment": "Este Santa sentado con efecto tejido tiene una expresión muy amigable y las botas negras contrastan bien.",
+        "date": "2025-11-06",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1502,
+        "productId": 15,
+        "author": "Silvia Cornejo",
+        "rating": 5,
+        "title": "Ideal para la repisa navideña",
+        "comment": "Mide 9 cm y se mantiene estable; la barba blanca y el gorro rojo quedaron limpios.",
+        "date": "2025-11-11",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1503,
+        "productId": 15,
+        "author": "Gustavo Perea",
+        "rating": 4,
+        "title": "Buen detalle para regalar",
+        "comment": "Un adorno distinto a los tradicionales; llegó sin ningún golpe.",
+        "date": "2025-11-16",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "16": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1601,
+        "productId": 16,
+        "author": "Lourdes Becerra",
+        "rating": 5,
+        "title": "Súper tierno en el escritorio",
+        "comment": "El gorro y la bufanda rojos junto con la nariz naranja hacen que el muñeco de nieve destaque mucho.",
+        "date": "2025-11-07",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1602,
+        "productId": 16,
+        "author": "César Villalobos",
+        "rating": 5,
+        "title": "Combinó perfecto con mis demás figuras",
+        "comment": "La textura de tejido de punto en impresión 3D le da un toque muy cálido para la cena navideña.",
+        "date": "2025-11-12",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1603,
+        "productId": 16,
+        "author": "Adriana Cisneros",
+        "rating": 5,
+        "title": "Excelente presentación",
+        "comment": "Llegó bien empacado y con un acabado muy parejo en sus 9 cm.",
+        "date": "2025-11-17",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "17": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1701,
+        "productId": 17,
+        "author": "Daniela Bustamante",
+        "rating": 5,
+        "title": "La nariz roja y los cuernos le dan mucha vida",
+        "comment": "Rodolfo sentadito tiene una postura muy simpática y la textura tejida luce de maravilla.",
+        "date": "2025-11-08",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1702,
+        "productId": 17,
+        "author": "Raúl Esquivel",
+        "rating": 4,
+        "title": "Buena pieza para acompañar otras figuras",
+        "comment": "Hace buena pareja con el Santa y el muñeco de nieve; los cuernos café quedaron bien firmes.",
+        "date": "2025-11-13",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1703,
+        "productId": 17,
+        "author": "Gisela Orozco",
+        "rating": 5,
+        "title": "Detalle navideño muy bonito",
+        "comment": "Ideal para regalar o poner en una repisa pequeña; llegó en excelente estado.",
+        "date": "2025-11-18",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "18": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1801,
+        "productId": 18,
+        "author": "Karina Ponce",
+        "rating": 5,
+        "title": "Divertido y articulado",
+        "comment": "Que se muevan las partes de la galleta de jengibre lo hace muy entretenido; los botones de colores lucen mucho.",
+        "date": "2025-11-09",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1802,
+        "productId": 18,
+        "author": "Víctor Santamaría",
+        "rating": 4,
+        "title": "Práctico para mochila o árbol",
+        "comment": "La argolla de llavero es útil y de 6 cm no estorba; un detalle navideño distinto.",
+        "date": "2025-11-14",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1803,
+        "productId": 18,
+        "author": "Nadia Figueroa",
+        "rating": 5,
+        "title": "Muy bien terminado",
+        "comment": "Los detalles en blanco y rojo están limpios y el movimiento es fluido.",
+        "date": "2025-11-19",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "19": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 1901,
+        "productId": 19,
+        "author": "saúl Macías",
+        "rating": 5,
+        "title": "Los ojos saltones son lo máximo",
+        "comment": "Este Grinch con gorro de Santa y abrigo rojo le saca una sonrisa a cualquiera en el escritorio.",
+        "date": "2025-11-10",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1902,
+        "productId": 19,
+        "author": "Yolanda Cuevas",
+        "rating": 5,
+        "title": "Colores muy vivos y buen tamaño",
+        "comment": "En sus 9 cm se aprecia bien la figura sentada y resalta bastante entre adornos clásicos.",
+        "date": "2025-11-15",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 1903,
+        "productId": 19,
+        "author": "Bernardo Patiño",
+        "rating": 5,
+        "title": "Gran opción para fans del Grinch",
+        "comment": "Llegó rápido y en perfectas condiciones; muy buena impresión.",
+        "date": "2025-11-20",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "20": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2001,
+        "productId": 20,
+        "author": "Irma Salgado",
+        "rating": 5,
+        "title": "Increíble para un setup gamer",
+        "comment": "Sonic con traje de Santa, pulgar arriba y su regalo en mano se ve súper bien en sus 14 cm.",
+        "date": "2025-11-11",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2002,
+        "productId": 20,
+        "author": "Joel Castañeda",
+        "rating": 5,
+        "title": "Muy buen detalle a todo color",
+        "comment": "Las púas azules y el atuendo navideño están bien definidos; un regalo excelente para fans de Sonic.",
+        "date": "2025-11-16",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2003,
+        "productId": 20,
+        "author": "Cynthia Rangel",
+        "rating": 5,
+        "title": "Buen tamaño y presencia",
+        "comment": "Destaca mucho en la repisa y llegó bien protegido.",
+        "date": "2025-11-21",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "21": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2101,
+        "productId": 21,
+        "author": "Armando Zepeda",
+        "rating": 5,
+        "title": "Muy bien logrados los rines y el alerón",
+        "comment": "Pedí el Supra MK4 en rojo y el nivel de detalle en 12 cm para fans del JDM está muy padre.",
+        "date": "2025-11-12",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2102,
+        "productId": 21,
+        "author": "Vanessa Carrillo",
+        "rating": 5,
+        "title": "Luce genial en el escritorio",
+        "comment": "La carrocería y los faros tienen un acabado muy limpio; excelente pieza para coleccionistas de autos.",
+        "date": "2025-11-17",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2103,
+        "productId": 21,
+        "author": "Ernesto Godínez",
+        "rating": 4,
+        "title": "Buen modelo a escala impreso en 3D",
+        "comment": "Ligero pero bien formado; queda muy bien junto a otros autos a escala.",
+        "date": "2025-11-22",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "22": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2201,
+        "productId": 22,
+        "author": "Mónica Arellano",
+        "rating": 5,
+        "title": "Muy práctica por sus dos piezas",
+        "comment": "Que tenga maceta exterior café y contenedor negro facilita mucho poner una suculenta o usarla de portalápices.",
+        "date": "2025-11-13",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2202,
+        "productId": 22,
+        "author": "Rafael Covarrubias",
+        "rating": 5,
+        "title": "Diseño ondulado muy elegante",
+        "comment": "En sus 11 cm cabe perfecto en el escritorio y el contraste de colores se ve moderno.",
+        "date": "2025-11-18",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2203,
+        "productId": 22,
+        "author": "Marlene Lira",
+        "rating": 5,
+        "title": "Buen material y acabado limpio",
+        "comment": "La usé para una planta pequeña y quedó súper bien; llegó sin defectos.",
+        "date": "2025-11-23",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "23": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2301,
+        "productId": 23,
+        "author": "Liliana Dávila",
+        "rating": 5,
+        "title": "Demasiado tierno tapándose la cara",
+        "comment": "La textura de tejido de punto en grises, negro y blanco hace que el mapache se vea súper adorable.",
+        "date": "2025-11-14",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2302,
+        "productId": 23,
+        "author": "Hugo Nájera",
+        "rating": 5,
+        "title": "La cola rayada y el detalle son geniales",
+        "comment": "Mide 9 cm y llama mucho la atención en la repisa; un regalo muy original para amantes de los mapaches.",
+        "date": "2025-11-19",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2303,
+        "productId": 23,
+        "author": "Fátima Rosales",
+        "rating": 5,
+        "title": "Acabado muy bien cuidado",
+        "comment": "Llegó en excelente estado y con colores bien definidos.",
+        "date": "2025-11-24",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "24": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2401,
+        "productId": 24,
+        "author": "Ivonne Pacheco",
+        "rating": 5,
+        "title": "Súper relajado para el escritorio",
+        "comment": "Ver al panda acostado y articulado en blanco y negro es muy gracioso; ideal para acompañar el monitor.",
+        "date": "2025-11-15",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2402,
+        "productId": 24,
+        "author": "Edgar Monroy",
+        "rating": 4,
+        "title": "Buen detalle y articulación",
+        "comment": "Sus 10 cm son muy cómodos y el contraste blanco y negro está bien limpio.",
+        "date": "2025-11-20",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2403,
+        "productId": 24,
+        "author": "Rebeca Sandoval",
+        "rating": 5,
+        "title": "Regalo divertido y acertado",
+        "comment": "A quien se lo regalé le encantó la pose descansando; llegó bien empacado.",
+        "date": "2025-11-25",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "25": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2501,
+        "productId": 25,
+        "author": "Alejandra Terán",
+        "rating": 5,
+        "title": "Un detalle muy bonito para regalar",
+        "comment": "El osito café tejido abrazando el corazón rojo con patitas beige se ve muy tierno en sus 9 cm.",
+        "date": "2025-11-16",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2502,
+        "productId": 25,
+        "author": "Salvador Meza",
+        "rating": 5,
+        "title": "Textura tejida muy bien lograda",
+        "comment": "Funciona genial para aniversario o cumpleaños y además queda bonito en una repisa.",
+        "date": "2025-11-21",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2503,
+        "productId": 25,
+        "author": "Lorena Barajas",
+        "rating": 5,
+        "title": "Llegó en perfecto estado",
+        "comment": "Colores limpios y buen acabado general.",
+        "date": "2025-11-26",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "26": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2601,
+        "productId": 26,
+        "author": "Cristóbal Zamora",
+        "rating": 5,
+        "title": "Entretenido de girar en las manos",
+        "comment": "El relieve en espiral y los detalles grabados del huevo de dragón se sienten muy bien; pedí el rojo y negro.",
+        "date": "2025-11-17",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2602,
+        "productId": 26,
+        "author": "Magdalena Quirarte",
+        "rating": 5,
+        "title": "Pieza llamativa para fans de fantasía",
+        "comment": "En sus 8 cm tiene un diseño muy original tanto para exhibir como para tener en el escritorio.",
+        "date": "2025-11-22",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2603,
+        "productId": 26,
+        "author": "Isaac Coronado",
+        "rating": 4,
+        "title": "Buen giro y buen relieve",
+        "comment": "La combinación de colores está muy padre; llegó sin rasguños.",
+        "date": "2025-11-27",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "27": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2701,
+        "productId": 27,
+        "author": "Beatriz Olivares",
+        "rating": 5,
+        "title": "Una rosa que dura todo el año",
+        "comment": "El acabado de punto en la rosa roja, las hojas verdes y la maceta tipo cuerda luce muy bonito en 10 cm.",
+        "date": "2025-11-18",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2702,
+        "productId": 27,
+        "author": "Noé Madrigal",
+        "rating": 5,
+        "title": "Muy buen detalle para regalar",
+        "comment": "Ideal para fechas especiales o para dar un toque cálido al escritorio sin preocuparse por riego.",
+        "date": "2025-11-23",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2703,
+        "productId": 27,
+        "author": "Miriam Castañeda",
+        "rating": 5,
+        "title": "Pétalos y maceta bien definidos",
+        "comment": "Llegó en muy buenas condiciones y con un acabado limpio.",
+        "date": "2025-11-28",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "28": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2801,
+        "productId": 28,
+        "author": "ricardo Tapia",
+        "rating": 5,
+        "title": "Imponente en sus 35 cm",
+        "comment": "El dragón articulado azul con espinas blancas se puede acomodar enrollado o extendido; luce espectacular.",
+        "date": "2025-11-19",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2802,
+        "productId": 28,
+        "author": "Evelyn Duarte",
+        "rating": 5,
+        "title": "Articulación flexible y bien hecha",
+        "comment": "Se mueve con facilidad para armar distintas poses en el estante sin sentirse frágil.",
+        "date": "2025-11-24",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2803,
+        "productId": 28,
+        "author": "Patricio Gámez",
+        "rating": 5,
+        "title": "El centro de atención del librero",
+        "comment": "El contraste del azul con las espinas blancas llama muchísimo la atención.",
+        "date": "2025-11-29",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "29": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 2901,
+        "productId": 29,
+        "author": "Karen Sotelo",
+        "rating": 5,
+        "title": "Los tentáculos flexibles son súper divertidos",
+        "comment": "Pedí el pulpo articulado y poder acomodar sus tentáculos en distintas poses lo hace muy entretenido en 15 cm.",
+        "date": "2025-11-20",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2902,
+        "productId": 29,
+        "author": "Rolando Báez",
+        "rating": 5,
+        "title": "Colores vivos y buen tamaño",
+        "comment": "Queda muy bien en el escritorio y es un detalle original para fans de criaturas marinas.",
+        "date": "2025-11-25",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 2903,
+        "productId": 29,
+        "author": "Sandra Loera",
+        "rating": 4,
+        "title": "Ligero y fácil de acomodar",
+        "comment": "Buen movimiento en las articulaciones; llegó sin ningún daño.",
+        "date": "2025-11-30",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "30": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3001,
+        "productId": 30,
+        "author": "Fabián Ocampo",
+        "rating": 5,
+        "title": "El capibara tejido más simpático",
+        "comment": "La combinación de tonos café claro y café con textura tejida le da un aspecto muy tierno y tranquilo.",
+        "date": "2025-11-21",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3002,
+        "productId": 30,
+        "author": "Gabriela Palomino",
+        "rating": 5,
+        "title": "Ideal para escritorio o regalo",
+        "comment": "Se ve súper bien sentado y es un detalle que les encanta a quienes siguen los trends de capibaras.",
+        "date": "2025-11-26",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3003,
+        "productId": 30,
+        "author": "Julián Treviño",
+        "rating": 5,
+        "title": "Muy buena impresión 3D",
+        "comment": "Acabado parejo y bien presentado; llegó en excelente estado.",
+        "date": "2025-12-01",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "31": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3101,
+        "productId": 31,
+        "author": "Camila Solórzano",
+        "rating": 5,
+        "title": "Súper tiernas en grupo",
+        "comment": "Las capibaras mini de 4 cm con ojos de color se ven adorables juntas junto al monitor.",
+        "date": "2025-11-22",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3102,
+        "productId": 31,
+        "author": "Diego Santillán",
+        "rating": 5,
+        "title": "Articuladas y muy simpáticas",
+        "comment": "A pesar de ser miniaturas tienen buen movimiento y el tono claro quedó muy limpio.",
+        "date": "2025-11-27",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3103,
+        "productId": 31,
+        "author": "Paulina Escobedo",
+        "rating": 5,
+        "title": "Ideales para regalar",
+        "comment": "Pedí varias para armar la manada y repartir entre amigos; llegaron en excelente estado.",
+        "date": "2025-12-02",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "32": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3201,
+        "productId": 32,
+        "author": "Valeria Cárdenas",
+        "rating": 5,
+        "title": "Los ojos amarillos y orejas rosas lucen genial",
+        "comment": "Este gatito negro articulado con la cola levantada tiene una expresión súper bonita en sus 8 cm.",
+        "date": "2025-11-23",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3202,
+        "productId": 32,
+        "author": "Alejandro Bañuelos",
+        "rating": 5,
+        "title": "Gran detalle para amantes de los michis",
+        "comment": "La combinación de ojos azules y orejas moradas resalta mucho en el negro de la pieza.",
+        "date": "2025-11-28",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3203,
+        "productId": 32,
+        "author": "Natalia Lozano",
+        "rating": 5,
+        "title": "Buen movimiento y acabado",
+        "comment": "Se mantiene estable en el escritorio y la impresión está muy bien cuidada.",
+        "date": "2025-12-03",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "33": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3301,
+        "productId": 33,
+        "author": "Sofía Villaseñor",
+        "rating": 5,
+        "title": "Muy kawaii en blanco y negro",
+        "comment": "Los cuernos y ojos grandes les dan un toque muy original; quedan geniales colgados en la mochila.",
+        "date": "2025-11-24",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3302,
+        "productId": 33,
+        "author": "Marco Antonio Reyna",
+        "rating": 4,
+        "title": "Ligeros y prácticos",
+        "comment": "En sus 6 cm no estorban en las llaves y el contraste monocromático está bien definido.",
+        "date": "2025-11-29",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3303,
+        "productId": 33,
+        "author": "Fernanda Uribe",
+        "rating": 5,
+        "title": "Bonito detalle para regalar",
+        "comment": "Llegaron rápido y sin imperfecciones; muy buen acabado en los ojos.",
+        "date": "2025-12-04",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "34": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3401,
+        "productId": 34,
+        "author": "Dra. Mariana Paredes",
+        "rating": 5,
+        "title": "Un detalle muy significativo",
+        "comment": "El grabado del estetoscopio en negro sobre el fondo azul ovalado se distingue con mucha claridad.",
+        "date": "2025-11-25",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3402,
+        "productId": 34,
+        "author": "Luis Enrique Domínguez",
+        "rating": 5,
+        "title": "Perfecto para estudiantes de medicina",
+        "comment": "Lo regalé a un compañero de internado y le encantó; es ligero y resistente para uso diario.",
+        "date": "2025-11-30",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3403,
+        "productId": 34,
+        "author": "Carolina Montiel",
+        "rating": 5,
+        "title": "Buen tamaño y relieve limpio",
+        "comment": "En sus 6 cm se ve muy profesional y bien terminado.",
+        "date": "2025-12-05",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "35": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3501,
+        "productId": 35,
+        "author": "Ximena Galindo",
+        "rating": 5,
+        "title": "El personalizado quedó impecable",
+        "comment": "Pedí varios con el nombre de mis amigos de generación y el birrete con la tipografía se ven súper bien.",
+        "date": "2025-11-26",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3502,
+        "productId": 35,
+        "author": "Andrés Palomares",
+        "rating": 5,
+        "title": "Excelente recuerdo de graduación",
+        "comment": "La argolla metálica viene firme y el tamaño de 6 cm es ideal para entregar como detalle.",
+        "date": "2025-12-01",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3503,
+        "productId": 35,
+        "author": "Paola Rentería",
+        "rating": 5,
+        "title": "Muy buena presentación",
+        "comment": "Todos los nombres llegaron sin errores y con un acabado muy limpio.",
+        "date": "2025-12-06",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "36": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3601,
+        "productId": 36,
+        "author": "Renata Cisneros",
+        "rating": 5,
+        "title": "Los colores están súper definidos",
+        "comment": "La capucha negra, la calavera rosa y los detalles en blanco de Kuromi quedaron limpísimos en 11 cm.",
+        "date": "2025-11-27",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3602,
+        "productId": 36,
+        "author": "Sebastián Orozco",
+        "rating": 5,
+        "title": "Un regalazo para fans de Sanrio",
+        "comment": "Tiene muy buen tamaño para destacar en el escritorio y llegó sin ningún rasguño.",
+        "date": "2025-12-02",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3603,
+        "productId": 36,
+        "author": "Jimena Salgado",
+        "rating": 5,
+        "title": "Toque kawaii y rebelde perfecto",
+        "comment": "Las orejas en punta y la pose sentada están muy bien logradas.",
+        "date": "2025-12-07",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "37": {
+    "average": 4.7,
+    "total": 3,
+    "distribution": {
+      "5": 2,
+      "4": 1,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3701,
+        "productId": 37,
+        "author": "Emiliano Cárdenas",
+        "rating": 5,
+        "title": "Queda genial en un setup gamer",
+        "comment": "El estilo pixelado en azul turquesa, café y beige se ve idéntico al juego; sus 15 cm lucen mucho.",
+        "date": "2025-11-28",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3702,
+        "productId": 37,
+        "author": "Héctor Villalobos",
+        "rating": 4,
+        "title": "Buen adorno para fans de Minecraft",
+        "comment": "Ligero pero sólido; los bloques de color están bien unidos.",
+        "date": "2025-12-03",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3703,
+        "productId": 37,
+        "author": "Diana Mireles",
+        "rating": 5,
+        "title": "Un regalo muy acertado",
+        "comment": "Lo compré para un fan de Minecraft y le encantó cómo se ve en su repisa.",
+        "date": "2025-12-08",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "38": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3801,
+        "productId": 38,
+        "author": "Jorge Armando Téllez",
+        "rating": 5,
+        "title": "Imprescindible para coleccionistas de Pokémon",
+        "comment": "En sus 12 cm tiene muy buena presencia; el rojo, el blanco y el botón central se ven muy nítidos.",
+        "date": "2025-11-29",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3802,
+        "productId": 38,
+        "author": "Lucía Santamaría",
+        "rating": 5,
+        "title": "Acabado muy limpio y llamativo",
+        "comment": "Luce increíble en el estante junto a otras piezas gamer.",
+        "date": "2025-12-04",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3803,
+        "productId": 38,
+        "author": "Óscar Benítez",
+        "rating": 5,
+        "title": "Llegó en perfectas condiciones",
+        "comment": "Buen tamaño, buen peso y sin imperfecciones visibles.",
+        "date": "2025-12-09",
+        "verifiedPurchase": false
+      }
+    ]
+  },
+  "39": {
+    "average": 5.0,
+    "total": 3,
+    "distribution": {
+      "5": 3,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "reviews": [
+      {
+        "id": 3901,
+        "productId": 39,
+        "author": "Mariana Castellanos",
+        "rating": 5,
+        "title": "Tener las nueve evoluciones juntas es increíble",
+        "comment": "Cada disco de 8 cm tiene su color característico y el relieve de Eevee y sus evoluciones se ve genial.",
+        "date": "2025-11-30",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3902,
+        "productId": 39,
+        "author": "Rodrigo Alarcón",
+        "rating": 5,
+        "title": "Gran set para exhibir en vitrina",
+        "comment": "Los relieves están muy bien definidos en los nueve discos; un detalle único para fans de Pokémon.",
+        "date": "2025-12-05",
+        "verifiedPurchase": false
+      },
+      {
+        "id": 3903,
+        "productId": 39,
+        "author": "Estefanía Quintero",
+        "rating": 5,
+        "title": "Colores vivos y excelente acabado",
+        "comment": "Venían todos bien protegidos y lucen muchísimo acomodados en el escritorio.",
+        "date": "2025-12-10",
+        "verifiedPurchase": false
+      }
+    ]
+  }
+}

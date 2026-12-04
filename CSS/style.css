@@ -1,20 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@100..800&display=swap');
-@import url('./components/hero-prev.css');@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@100..800&display=swap');
-@import url('./components/contacto.css');
-@import url('./components/about.css');
+
 @import url('./components/header.css');
 @import url('./components/footer.css');
-@import url('./components/hero-prev.css');
-@import url('./components/cards.css');
+
 @import url('./components/home.css');
-@import url('./components/resenas.css');
-@import url('./components/benefits.css');
-@import url('./components/novedades.css');
-@import url('./components/promo-banner.css');
-@import url('./components/colecciones.css');
-@import url("components/formproducto.css");
-@import url('./components/slider-vendidos.css');
-@import url('./components/panelusuario.css');
+@import url('./components/catalogo.css');
+@import url('./components/about.css');
+@import url('./components/contacto.css');
+
+@import url('./components/cards.css');
+@import url('./components/carrito-lista.css');
+@import url('./components/carrito-mini.css');
+@import url('./components/checkout.css');
+
+
 
 *{
     padding:0;
@@ -65,7 +64,7 @@
 }
 
 body{
-    background: var(--neutro-50);
+    background: var(--neutro-0);
 }
 
 a{

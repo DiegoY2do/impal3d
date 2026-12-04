@@ -1,0 +1,50 @@
+[
+  {
+    "name": "André García",
+    "bio": "Aportó conocimientos teóricos y una participación constante, tanto en clase como dentro del equipo. Compartió ideas que enriquecieron el proyecto y mostró compromiso y capacidad para resolver problemas.",
+    "image": "assets/img/developers/andre.webp",
+    "links": {"github": "https://github.com/Andre1012", "linkedin": "www.linkedin.com/in/andré-león", "website": "https://cute-kitten-187ebd.netlify.app/"}
+  },
+  {
+    "name": "Alexander Wences",
+    "bio": "Una persona confiable, responsable y comprometida con el equipo. Aportó buenas bases teóricas sobre cómo se construyen las páginas web y una capacidad técnica sólida, con una actitud relajada que hizo fácil trabajar con él.",
+    "image": "assets/img/developers/alexander.webp",
+    "links": {"github": "https://github.com/AlexW13Rift", "linkedin": "https://www.linkedin.com/in/alexander-wences/", "website": "https://alexw13rift.github.io/Portafolio/"}
+  },
+  {
+    "name": "Angélica Córdova",
+    "bio": "Su personalidad amigable y extrovertida ayudó a que el equipo se integrara desde el principio y a que hubiera más armonía. Destaca por su capacidad de análisis, su atención al detalle y sus ganas de aprender.",
+    "image": "assets/img/developers/angi.webp",
+    "links": {"github": "https://github.com/acordovaorta1", "linkedin": "www.linkedin.com/in/angélica-córdova-orta", "website": "https://acordovaorta1.github.io/"}
+  },
+  {
+    "name": "Elizabeth Candelario",
+    "bio": "Aportó compromiso y liderazgo: siempre pendiente del estado del proyecto y de sus detalles, escucha con atención y plantea dudas e ideas. Su disposición para aprender y poner en práctica lo nuevo fue constante.",
+    "image": "assets/img/developers/eli.webp",
+    "links": {"github": "https://github.com/Eliza0427", "linkedin": "https://www.linkedin.com/in/elizabeth-candelario/", "website": "https://eliza0427.github.io/PORTFOLIO/"}
+  },
+  {
+    "name": "Diego Segundo",
+    "bio": "Referente del frontend y guía principal del equipo. Dio arquitectura y orden a los archivos del e-commerce, organizó y delegó las responsabilidades, y compartió su experiencia con paciencia y retroalimentación para que todos mejoraran.",
+    "image": "assets/img/developers/diego.webp",
+    "links": {"github": "https://github.com/DiegoY2do", "linkedin": "https://www.linkedin.com/in/diego-yair-segundo/", "website": "https://2dodev.site/"}
+  },
+  {
+    "name": "Emanuel Flores",
+    "bio": "Responsable y dedicado, con disposición para aprender y aplicar la retroalimentación que recibe. Su buen humor hizo más ameno el ambiente de trabajo, siempre comprometido con sus responsabilidades y con el trabajo en equipo.",
+    "image": "assets/img/developers/emma.webp",
+    "links": {"github": "https://github.com/juanemanflores", "linkedin": "https://www.linkedin.com/in/juanemanflores/", "website": "https://juanemanflores.github.io/EmanuelFloresPortafolio/"}
+  },
+  {
+    "name": "Isaac Cazales",
+    "bio": "Aportó conocimientos de bases de datos y un nivel técnico alto, sobre todo en back end. Ayudó con el script y el deploy, y compartió material y cursos para que el equipo pudiera seguir aprendiendo. Fue, junto con Diego, una de las principales guías técnicas del proyecto.",
+    "image": "assets/img/developers/isaac.webp",
+    "links": {"github": "https://github.com/isaaccazalem", "linkedin": "https://www.linkedin.com/in/isaaccazalesm/", "website": "https://isaaccazalem.github.io/"}
+  },
+  {
+    "name": "Victor Caicedo",
+    "bio": "Se distinguió por su iniciativa, su resiliencia y su eficacia para resolver dificultades, además de su facilidad de palabra. Trabajó en el header y el menú de navegación, un componente presente en todas las páginas de la tienda, y siempre estuvo dispuesto a apoyar al equipo.",
+    "image": "assets/img/developers/victor.webp",
+    "links": {"github": "https://github.com/VMCaicedo", "linkedin": "https://www.linkedin.com/in/victor-manuel-caicedo/", "website": "https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Fportafolio-190eje57q-vicman4.vercel.app%252F%26nonce%3Dec77fff5544325d00f1b8fbbb75a468c54df556ebedf2e6981494a310688234b"}
+  }
+]

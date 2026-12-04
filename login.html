@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión o crear cuenta | IMP AL3D</title>
+    <meta name="description" content="Inicia sesión o crea tu cuenta en IMP AL3D para seguir tus pedidos, guardar favoritos y comprar más rápido.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@100..800&display=swap">
+
+    <link rel="stylesheet" href="CSS/components/login.css">
+</head>
+
+<body>
+
+    <header class="login-header">
+        <a class="login-logo" href="index.html" aria-label="Volver al inicio de IMP AL3D">
+            <img src="assets/img/brand/logo-imp-al3d-negro.svg" alt="IMP AL3D" width="96" height="64">
+        </a>
+        <a class="login-tienda" href="index.html">← Volver a la tienda</a>
+    </header>
+
+    <main id="contenido" class="login-main">
+        <section class="login-intro">
+            <h1>Tu cuenta IMP AL3D</h1>
+            <p>Sigue tus pedidos, guarda favoritos y compra más rápido.</p>
+        </section>
+
+        <section class="login-paneles">
+            <article class="login-panel" id="vista-sesion">
+                <h2 tabindex="-1">Iniciar sesión</h2>
+                <div id="sesion-mensaje" class="login-alerta" role="alert"></div>
+                <form class="login-formulario" id="formulario-sesion" novalidate>
+                    <label for="sesion-correo">Correo electrónico</label>
+                    <input id="sesion-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email">
+
+                    <label for="sesion-contrasena">Contraseña</label>
+                    <input id="sesion-contrasena" name="contrasena" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+
+                    <div class="login-opciones">
+                        <label class="login-recordar">
+                            <input type="checkbox" name="recordarme">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#vista-recuperar">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="login-boton">Entrar</button>
+                </form>
+                <div class="login-separador"><span>o</span></div>
+                <button type="button" class="login-boton-google" disabled>Continuar con Google (próximamente)</button>
+                <p class="login-cambio">¿Aún no tienes cuenta? <a href="#vista-registro">Regístrate</a></p>
+            </article>
+
+            <article class="login-panel" id="vista-registro" hidden>
+                <h2 tabindex="-1">Crear cuenta</h2>
+                <div id="registro-mensaje" class="login-alerta" role="alert"></div>
+                <form class="login-formulario" id="formulario-registro" novalidate>
+                    <label for="registro-nombre">Nombre completo</label>
+                    <input id="registro-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name">
+
+                    <label for="registro-correo">Correo electrónico</label>
+                    <input id="registro-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email">
+
+                    <label for="registro-telefono">Número de teléfono</label>
+                    <input id="registro-telefono" name="telefono" type="tel" placeholder="55 1234 5678" autocomplete="tel">
+
+                    <label for="registro-contrasena">Contraseña</label>
+                    <input id="registro-contrasena" name="contrasena" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" aria-describedby="registro-contrasena-ayuda">
+                    <small id="registro-contrasena-ayuda">Usa al menos 8 caracteres, una mayúscula y un número.</small>
+
+                    <label for="registro-confirmacion">Confirmar contraseña</label>
+                    <input id="registro-confirmacion" name="confirmacion" type="password" placeholder="Escribe de nuevo tu contraseña" autocomplete="new-password">
+
+                    <label class="login-terminos">
+                        <input type="checkbox" name="terminos">
+                        <span>Acepto los términos, condiciones y el aviso de privacidad.</span>
+                    </label>
+
+                    <button type="submit" class="login-boton">Crear mi cuenta</button>
+                </form>
+                <p class="login-cambio">¿Ya tienes cuenta? <a href="#vista-sesion">Inicia sesión</a></p>
+            </article>
+
+            <article class="login-panel" id="vista-recuperar" hidden>
+                <h2 tabindex="-1">Recuperar contraseña</h2>
+                <p class="login-descripcion">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+                <div id="recuperar-mensaje" class="login-alerta" role="alert"></div>
+                <form class="login-formulario" id="formulario-recuperar" novalidate>
+                    <label for="recuperar-correo">Correo electrónico</label>
+                    <input id="recuperar-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email">
+                    <button type="submit" class="login-boton">Enviar enlace</button>
+                </form>
+                <p class="login-cambio"><a href="#vista-sesion">← Volver a iniciar sesión</a></p>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="JS/pages/login.js"></script>
+</body>
+
+</html>

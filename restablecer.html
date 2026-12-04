@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear contraseña nueva | IMP AL3D</title>
+    <meta name="description" content="Crea una contraseña nueva para tu cuenta de IMP AL3D.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@100..800&display=swap">
+
+    <link rel="stylesheet" href="CSS/components/login.css">
+</head>
+
+<body>
+
+    <header class="login-header">
+        <a class="login-logo" href="index.html" aria-label="Volver al inicio de IMP AL3D">
+            <img src="assets/img/brand/logo-imp-al3d-negro.svg" alt="IMP AL3D" width="96" height="64">
+        </a>
+        <a class="login-tienda" href="index.html">← Volver a la tienda</a>
+    </header>
+
+    <main id="contenido" class="login-main">
+        <section class="login-intro">
+            <h1>Crea tu contraseña nueva</h1>
+            <p>Elige una contraseña segura para volver a entrar a tu cuenta.</p>
+        </section>
+
+        <section class="login-paneles">
+            <article class="login-panel" id="vista-formulario">
+                <h2 tabindex="-1">Contraseña nueva</h2>
+                <div id="restablecer-mensaje" class="login-alerta" role="alert"></div>
+                <form class="login-formulario" id="formulario-restablecer" novalidate>
+                    <label for="restablecer-contrasena">Contraseña nueva</label>
+                    <input id="restablecer-contrasena" name="contrasena" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" aria-describedby="restablecer-contrasena-ayuda">
+                    <small id="restablecer-contrasena-ayuda">Usa al menos 8 caracteres, una mayúscula y un número.</small>
+
+                    <label for="restablecer-confirmacion">Confirmar contraseña</label>
+                    <input id="restablecer-confirmacion" name="confirmacion" type="password" placeholder="Escribe de nuevo tu contraseña" autocomplete="new-password">
+
+                    <button type="submit" class="login-boton">Guardar contraseña</button>
+                </form>
+                <p class="login-cambio"><a href="login.html">← Volver a iniciar sesión</a></p>
+            </article>
+
+            <article class="login-panel" id="vista-exito" hidden>
+                <h2 tabindex="-1">Contraseña actualizada</h2>
+                <p class="login-descripcion">Ya puedes iniciar sesión con tu contraseña nueva.</p>
+                <a class="login-boton" href="login.html">Iniciar sesión</a>
+            </article>
+
+            <article class="login-panel" id="vista-invalido" hidden>
+                <h2 tabindex="-1">Este enlace ya no es válido</h2>
+                <p class="login-descripcion">El enlace para crear tu contraseña venció o ya se usó. Pide uno nuevo y te lo enviamos por correo.</p>
+                <a class="login-boton" href="login.html#vista-recuperar">Pedir un enlace nuevo</a>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="JS/pages/restablecer.js"></script>
+</body>
+
+</html>

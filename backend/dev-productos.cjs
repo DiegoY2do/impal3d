@@ -1,7 +1,8 @@
-
 const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
+const { validarProducto, armarProducto, serializar, esWebp, nombreBase } = require('./lib/productos.cjs');
+const { leerMultipart } = require('./lib/multipart.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const JSON_FILE = path.join(ROOT, 'data', 'productos.json');
@@ -16,205 +17,188 @@ const MIME = {
     '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
     '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
-    '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8'
+    '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8',
 };
 
 class ErrorHttp extends Error {
-    constructor(status, mensaje) {
+    constructor(estado, mensaje, errores = null) {
         super(mensaje);
-        this.status = status;
+        this.estado = estado;
+        this.errores = errores;
     }
 }
 
-// ---------- Formato idéntico al de productos.json ----------
-function serializar(lista) {
-    const json = JSON.stringify(lista, (k, v) => {
-        if (k === 'rating' && typeof v === 'number') {
-            const d = Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 ? v.toFixed(1) : String(v);
-            return `__R${d}__`;
-        }
-        return v;
-    }, 4);
-    return json.replace(/"__R([\d.]+)__"/g, '$1') + '\n';
-}
-
-// ---------- Validación y armado del producto (orden de claves del catálogo) ----------
-const texto = (v) => typeof v === 'string' && v.trim() !== '';
-const exigir = (cond, mensaje) => { if (!cond) throw new ErrorHttp(400, mensaje); };
-
-function armarProducto(b, id) {
-    exigir(b && typeof b === 'object', 'Cuerpo inválido.');
-    exigir(texto(b.nombre), 'El nombre es obligatorio.');
-    exigir(texto(b.categoria), 'La categoría es obligatoria.');
-    exigir(Array.isArray(b.colecciones) && b.colecciones.every(texto), 'Colecciones inválidas.');
-    exigir(typeof b.precio === 'number' && b.precio > 0, 'El precio debe ser mayor a 0.');
-    exigir(typeof b.rating === 'number' && b.rating >= 0 && b.rating <= 5, 'El rating debe estar entre 0 y 5.');
-    exigir(Number.isInteger(b.resenas) && b.resenas >= 0, 'Las reseñas deben ser un entero de 0 en adelante.');
-    exigir(texto(b.descripcion), 'La descripción es obligatoria.');
-    exigir(texto(b['tamaño']), 'El tamaño es obligatorio.');
-    exigir(Array.isArray(b.imagenes) && b.imagenes.length > 0 && b.imagenes.every(texto), 'Agrega al menos una imagen.');
-    exigir(b.desc === undefined || (Number.isInteger(b.desc) && b.desc >= 1 && b.desc <= 99), 'El descuento debe estar entre 1 y 99.');
-    exigir(!b.colecciones.includes('ofertas') || b.desc !== undefined, 'Si está en "ofertas" necesita descuento.');
-
-    const p = {
-        id,
-        nombre: b.nombre.trim(),
-        colecciones: [...new Set(b.colecciones.map(c => c.trim()))],
-        categoria: b.categoria.trim(),
-        precio: b.precio,
-        rating: b.rating,
-        resenas: b.resenas
-    };
-    if (b.agotado === true) p.agotado = true;
-    if (b.nuevo === true) p.nuevo = true;
-    if (b.desc !== undefined) p.desc = b.desc;
-    p.descripcion = b.descripcion.trim();
-    p['tamaño'] = b['tamaño'].trim();
-    p.imagenes = b.imagenes.map(i => i.trim());
-    return p;
-}
-
-// ---------- Lectura / escritura del JSON (en cola para que no se pisen) ----------
 async function leerLista() {
     let crudo;
-    try { crudo = await fs.readFile(JSON_FILE, 'utf-8'); }
-    catch (e) { throw new ErrorHttp(500, 'No encuentro data/productos.json.'); }
+    try {
+        crudo = await fs.readFile(JSON_FILE, 'utf-8');
+    } catch {
+        throw new ErrorHttp(500, 'No encuentro data/productos.json.');
+    }
+
     let lista;
-    try { lista = JSON.parse(crudo); }
-    catch { throw new ErrorHttp(500, 'data/productos.json no es un JSON válido.'); }
+    try {
+        lista = JSON.parse(crudo);
+    } catch {
+        throw new ErrorHttp(500, 'data/productos.json no es un JSON válido.');
+    }
+
     if (!Array.isArray(lista)) throw new ErrorHttp(500, 'data/productos.json debe ser un arreglo.');
     return lista;
 }
 
 async function escribirLista(lista) {
-    const tmp = JSON_FILE + '.tmp';
-    await fs.writeFile(tmp, serializar(lista), 'utf-8');
-    await fs.rename(tmp, JSON_FILE);
+    const temporal = `${JSON_FILE}.tmp`;
+    await fs.writeFile(temporal, serializar(lista), 'utf-8');
+    await fs.rename(temporal, JSON_FILE);
 }
 
 let cola = Promise.resolve();
+
 function enCola(tarea) {
-    const t = cola.then(tarea);
-    cola = t.catch(() => {});
-    return t;
+    const resultado = cola.then(tarea);
+    cola = resultado.catch(() => {});
+    return resultado;
 }
 
-const siguienteId = (lista) => lista.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
+const siguienteId = (lista) => lista.reduce((mayor, producto) => Math.max(mayor, Number(producto.id) || 0), 0) + 1;
 
-const crear = (body) => enCola(async () => {
+function validar(cuerpo) {
+    const { errores, valor } = validarProducto(cuerpo);
+    if (errores) throw new ErrorHttp(400, 'Revisa los datos del producto.', errores);
+    return valor;
+}
+
+const crear = (cuerpo) => enCola(async () => {
+    const valor = validar(cuerpo);
     const lista = await leerLista();
-    const id = siguienteId(lista);
-    lista.push(armarProducto(body, id));
+    const producto = armarProducto(valor, siguienteId(lista));
+    lista.push(producto);
     await escribirLista(lista);
-    return { id, total: lista.length };
+    return producto;
 });
 
-const editar = (id, body) => enCola(async () => {
+const editar = (id, cuerpo) => enCola(async () => {
+    const valor = validar(cuerpo);
     const lista = await leerLista();
-    const i = lista.findIndex(p => p.id === id);
-    if (i < 0) throw new ErrorHttp(404, 'Ese producto no existe.');
-    lista[i] = armarProducto(body, id);
+    const indice = lista.findIndex((producto) => producto.id === id);
+    if (indice < 0) throw new ErrorHttp(404, 'Ese producto no existe.');
+    lista[indice] = armarProducto(valor, id, lista[indice]);
     await escribirLista(lista);
-    return { id, total: lista.length };
+    return lista[indice];
 });
 
 const eliminar = (id) => enCola(async () => {
     const lista = await leerLista();
-    const i = lista.findIndex(p => p.id === id);
-    if (i < 0) throw new ErrorHttp(404, 'Ese producto no existe.');
-    lista.splice(i, 1);
+    const indice = lista.findIndex((producto) => producto.id === id);
+    if (indice < 0) throw new ErrorHttp(404, 'Ese producto no existe.');
+    lista.splice(indice, 1);
     await escribirLista(lista);
-    return { id, total: lista.length };
+    return lista.length;
 });
 
-// ---------- Imágenes (solo .webp reales, sin sobrescribir las existentes) ----------
-function nombreBase(nombre) {
-    const base = path.basename(String(nombre || 'imagen'))
-        .replace(/\.[^.]*$/, '')
-        .normalize('NFC')
-        .replace(/[^\p{L}\p{N} ._-]/gu, '')
-        .replace(/\s+/g, ' ')
-        .replace(/^[. ]+|[. ]+$/g, '')
-        .slice(0, 80);
-    return base || 'imagen';
-}
+async function guardarImagen(nombre, contenido) {
+    if (!esWebp(contenido)) throw new ErrorHttp(415, 'El archivo no es un WebP válido.');
 
-async function guardarImagen(nombre, buf) {
-    const esWebp = buf.length > 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP';
-    if (!esWebp) throw new ErrorHttp(415, 'El archivo no es un WebP válido.');
     await fs.mkdir(IMG_DIR, { recursive: true });
     const base = nombreBase(nombre);
-    for (let i = 0; i < 1000; i++) {
-        const archivo = i === 0 ? `${base}.webp` : `${base}-${i}.webp`;
+
+    for (let indice = 0; indice < 1000; indice++) {
+        const archivo = indice === 0 ? `${base}.webp` : `${base}-${indice}.webp`;
         try {
-            await fs.writeFile(path.join(IMG_DIR, archivo), buf, { flag: 'wx' });
+            await fs.writeFile(path.join(IMG_DIR, archivo), contenido, { flag: 'wx' });
             return { ruta: IMG_RUTA + archivo };
-        } catch (e) {
-            if (e.code !== 'EEXIST') throw e;
+        } catch (error) {
+            if (error.code !== 'EEXIST') throw error;
         }
     }
+
     throw new ErrorHttp(409, 'No pude encontrar un nombre libre para la imagen.');
 }
 
-// ---------- HTTP ----------
-function responder(res, status, data) {
-    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify(data));
+function responder(res, estado, datos) {
+    if (datos === undefined) {
+        res.writeHead(estado);
+        res.end();
+        return;
+    }
+    res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(datos));
 }
 
-function leerBody(req, limite) {
-    return new Promise((resolve, reject) => {
-        let size = 0;
+function leerCuerpo(req, limite) {
+    return new Promise((resolver, rechazar) => {
+        let tamano = 0;
         let excedido = false;
         const partes = [];
-        req.on('data', (c) => {
-            size += c.length;
-            if (size > limite) { excedido = true; return; }
-            partes.push(c);
+
+        req.on('data', (parte) => {
+            tamano += parte.length;
+            if (tamano > limite) {
+                excedido = true;
+                return;
+            }
+            partes.push(parte);
         });
         req.on('end', () => (excedido
-            ? reject(new ErrorHttp(413, 'El archivo es demasiado grande.'))
-            : resolve(Buffer.concat(partes))));
-        req.on('error', reject);
+            ? rechazar(new ErrorHttp(413, 'El archivo es demasiado grande.'))
+            : resolver(Buffer.concat(partes))));
+        req.on('error', rechazar);
     });
 }
 
-function parseJson(buf) {
-    try { return JSON.parse(buf.toString('utf-8')); }
-    catch { throw new ErrorHttp(400, 'JSON inválido.'); }
+function leerJson(buffer) {
+    try {
+        return JSON.parse(buffer.toString('utf-8'));
+    } catch {
+        throw new ErrorHttp(400, 'JSON inválido.');
+    }
 }
 
 async function api(req, res, url) {
     const { pathname } = url;
-    let m;
+    let coincidencia;
 
     if (pathname === '/api/productos') {
-        if (req.method !== 'POST') throw new ErrorHttp(405, 'Usa POST.');
-        const r = await crear(parseJson(await leerBody(req, MAX_JSON)));
-        console.log(`+ producto agregado (id ${r.id}, total ${r.total})`);
-        return responder(res, 201, r);
+        if (req.method === 'GET') return responder(res, 200, await leerLista());
+        if (req.method !== 'POST') throw new ErrorHttp(405, 'Usa GET o POST.');
+        const producto = await crear(leerJson(await leerCuerpo(req, MAX_JSON)));
+        console.log(`+ producto agregado (id ${producto.id})`);
+        return responder(res, 201, producto);
     }
 
-    if ((m = pathname.match(/^\/api\/productos\/(\d+)$/))) {
-        const id = Number(m[1]);
+    if ((coincidencia = pathname.match(/^\/api\/productos\/(\d+)$/))) {
+        const id = Number(coincidencia[1]);
+
+        if (req.method === 'GET') {
+            const producto = (await leerLista()).find((item) => item.id === id);
+            if (!producto) throw new ErrorHttp(404, 'Ese producto no existe.');
+            return responder(res, 200, producto);
+        }
+
         if (req.method === 'PUT') {
-            const r = await editar(id, parseJson(await leerBody(req, MAX_JSON)));
+            const producto = await editar(id, leerJson(await leerCuerpo(req, MAX_JSON)));
             console.log(`~ producto ${id} actualizado`);
-            return responder(res, 200, r);
+            return responder(res, 200, producto);
         }
+
         if (req.method === 'DELETE') {
-            const r = await eliminar(id);
-            console.log(`- producto ${id} eliminado (total ${r.total})`);
-            return responder(res, 200, r);
+            const total = await eliminar(id);
+            console.log(`- producto ${id} eliminado (total ${total})`);
+            return responder(res, 204);
         }
-        throw new ErrorHttp(405, 'Usa PUT o DELETE.');
+
+        throw new ErrorHttp(405, 'Usa GET, PUT o DELETE.');
     }
 
     if (pathname === '/api/imagenes') {
         if (req.method !== 'POST') throw new ErrorHttp(405, 'Usa POST.');
-        const r = await guardarImagen(url.searchParams.get('nombre'), await leerBody(req, MAX_IMG));
-        console.log(`+ imagen ${r.ruta}`);
-        return responder(res, 201, r);
+        const partes = leerMultipart(await leerCuerpo(req, MAX_IMG), req.headers['content-type']);
+        const archivo = partes?.find((parte) => parte.nombre === 'archivo' && parte.archivo !== null);
+        if (!archivo) throw new ErrorHttp(400, 'Falta el archivo.', { archivo: 'Adjunta una imagen WebP.' });
+        const imagen = await guardarImagen(archivo.archivo, archivo.contenido);
+        console.log(`+ imagen ${imagen.ruta}`);
+        return responder(res, 201, imagen);
     }
 
     throw new ErrorHttp(404, 'Ruta de API desconocida.');
@@ -222,41 +206,52 @@ async function api(req, res, url) {
 
 async function estatico(req, res, pathname) {
     let ruta;
-    try { ruta = decodeURIComponent(pathname); }
-    catch { throw new ErrorHttp(400, 'URL inválida.'); }
+    try {
+        ruta = decodeURIComponent(pathname);
+    } catch {
+        throw new ErrorHttp(400, 'URL inválida.');
+    }
     if (ruta.endsWith('/')) ruta += 'index.html';
 
     const archivo = path.normalize(path.join(ROOT, ruta));
     const relativa = path.relative(ROOT, archivo);
     const partes = relativa.split(path.sep);
-    // Nada fuera del proyecto, ni archivos ocultos (.env, .git), ni la carpeta backend
-    if (relativa.startsWith('..') || path.isAbsolute(relativa) ||
-        partes.some(s => s.startsWith('.')) || partes[0].toLowerCase() === 'backend') {
+
+    if (relativa.startsWith('..') || path.isAbsolute(relativa)
+        || partes.some((segmento) => segmento.startsWith('.')) || partes[0].toLowerCase() === 'backend') {
         throw new ErrorHttp(403, 'Prohibido.');
     }
+
     let datos;
-    try { datos = await fs.readFile(archivo); }
-    catch { throw new ErrorHttp(404, 'No encontrado.'); }
+    try {
+        datos = await fs.readFile(archivo);
+    } catch {
+        throw new ErrorHttp(404, 'No encontrado.');
+    }
+
     res.writeHead(200, {
         'Content-Type': MIME[path.extname(archivo).toLowerCase()] || 'application/octet-stream',
-        'Cache-Control': 'no-store'
+        'Cache-Control': 'no-store',
     });
     res.end(req.method === 'HEAD' ? undefined : datos);
 }
 
-const server = http.createServer(async (req, res) => {
+const servidor = http.createServer(async (req, res) => {
     try {
         const url = new URL(req.url, 'http://x');
         if (url.pathname.startsWith('/api/')) return await api(req, res, url);
         if (req.method === 'GET' || req.method === 'HEAD') return await estatico(req, res, url.pathname);
         throw new ErrorHttp(405, 'Método no permitido.');
-    } catch (err) {
-        if (!(err instanceof ErrorHttp)) console.error(err);
-        responder(res, err.status || 500, { error: err instanceof ErrorHttp ? err.message : 'Error interno del servidor.' });
+    } catch (error) {
+        if (!(error instanceof ErrorHttp)) console.error(error);
+        const cuerpo = error instanceof ErrorHttp
+            ? { mensaje: error.message, ...(error.errores ? { errores: error.errores } : {}) }
+            : { mensaje: 'Error interno del servidor.' };
+        responder(res, error.estado || 500, cuerpo);
     }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+servidor.listen(PORT, '127.0.0.1', () => {
     console.log(`Servidor local: http://localhost:${PORT}/Panel.html`);
     console.log(`Guardando en:   ${JSON_FILE}`);
 });

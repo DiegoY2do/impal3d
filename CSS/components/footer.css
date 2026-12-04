@@ -141,6 +141,7 @@
     display: grid;
     gap: 6px;
     list-style: none;
+    padding: 0;
 }
 
 .footer-column li {
